@@ -84,11 +84,16 @@ const emphasis: Record<string, string[]> = {
   ],
 };
 
+/** Internal page paths get a trailing slash (canonical form on GitHub Pages). */
+function withTrailingSlash(href: string) {
+  return /^\/[a-z0-9-]+$/.test(href) ? `${href}/` : href;
+}
+
 function richText(text: string, links: LinkPair[], phrases: string[]) {
   const marks: { start: number; end: number; href?: string; strong?: boolean }[] = [];
   for (const [phrase, href] of links) {
     const start = text.indexOf(phrase);
-    if (start >= 0) marks.push({ start, end: start + phrase.length, href });
+    if (start >= 0) marks.push({ start, end: start + phrase.length, href: withTrailingSlash(href) });
   }
   for (const phrase of phrases) {
     let from = 0;
