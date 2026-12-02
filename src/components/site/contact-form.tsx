@@ -83,7 +83,7 @@ export function ContactForm() {
           Vos nom, prénom, adresse e-mail, objet et message sont utilisés uniquement pour répondre à votre
           demande. Merci de ne pas y inscrire de données de santé (antécédents, diagnostics, traitements, etc.).
           Pour en savoir plus et exercer vos droits :{" "}
-          <a href="/politique-de-confidentialite" className="focus-ring font-semibold text-lime underline underline-offset-2">
+          <a href="/politique-de-confidentialite/" className="focus-ring font-semibold text-lime underline underline-offset-2">
             politique de confidentialité
           </a>
           .
