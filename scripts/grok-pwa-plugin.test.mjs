@@ -23,10 +23,10 @@ const TEMPLATE_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 test("injects before </head>", () => {
   const out = injectGrokPwaHead("<html><head><title>x</title></head><body></body></html>");
-  assert.match(out, /rel="manifest"/);
-  assert.match(out, /apple-touch-icon/);
+  assert.doesNotMatch(out, /__grok\/manifest\.webmanifest/);
+  assert.doesNotMatch(out, /__grok\/icon-180\.png/);
   assert.match(out, /grok-app-builder\/extensions\.js/);
-  assert.ok(out.indexOf("manifest") < out.indexOf("</head>"));
+  assert.ok(out.indexOf("apple-mobile-web-app-title") < out.indexOf("</head>"));
 });
 
 test("injects the extensions script without a project id", () => {
@@ -102,17 +102,28 @@ test("does not duplicate x:creator tags", () => {
   assert.equal(twice.split('property="x:creator:id"').length - 1, 1);
 });
 
-test("platform chrome keeps an author og:title and normalizes twitter:card", () => {
+test("platform chrome normalizes twitter:card and drops a stale og:title", () => {
   const html =
     '<html><head><title>Hello World</title><meta property="og:title" content="Old"><meta name="twitter:card" content="summary"></head></html>';
   const out = injectGrokPwaHead(html, { appName: "Wild Race" });
   assert.match(out, /name="twitter:card" content="summary_large_image"/);
-  assert.match(out, /property="og:title" content="Old"/);
-  assert.doesNotMatch(out, /property="og:title" content="Hello World"/);
+  assert.doesNotMatch(out, /property="og:title" content="Old"/);
   assert.doesNotMatch(out, /content="summary"/);
   assert.equal(out.split('name="twitter:card"').length - 1, 1);
   assert.equal(out.split('property="og:title"').length - 1, 1);
   assert.doesNotMatch(out, /property="og:image"/);
+});
+
+test("a canonical page keeps its own title, description and url", () => {
+  const html =
+    '<html><head><title>Perte de poids</title><meta name="description" content="Relation à l&#x27;alimentation."><link rel="canonical" href="https://diamantini-nutrition.fr/perte-de-poids/"><meta property="og:title" content="DIAMANTINI Nutrition"></head></html>';
+  const out = injectGrokPwaHead(html, { appName: "Wild Race" });
+  assert.match(out, /property="og:title" content="Perte de poids"/);
+  assert.match(out, /property="og:description" content="Relation à l'alimentation."/);
+  assert.doesNotMatch(out, /property="og:description" content="[^"]*&(?:amp;|#)/);
+  assert.match(out, /property="og:url" content="https:\/\/diamantini-nutrition.fr\/perte-de-poids\/"/);
+  assert.doesNotMatch(out, /__grok\/manifest\.webmanifest/);
+  assert.doesNotMatch(out, /__grok\/icon-180\.png/);
 });
 
 test("does not duplicate twitter:card or og:title", () => {
@@ -390,7 +401,7 @@ test("omits the extensions script when the deployer disables it", () => {
     assert.doesNotMatch(out, /grok-app-builder\/extensions\.js/);
     assert.match(out, /name="grok-project-id" content="proj-123"/);
     assert.match(out, /property="grok:app_id" content="proj-123"/);
-    assert.match(out, /rel="manifest"/);
+    assert.doesNotMatch(out, /__grok\/manifest\.webmanifest/);
     const twice = injectGrokPwaHead(out, { appName: "Demo", projectId: "proj-123" });
     assert.equal(out, twice);
   } finally {
@@ -441,8 +452,8 @@ test("streaming injector handles </head> split across chunks", () => {
     ...injector.push("ad><body>hello</body></html>"),
   ];
   const out = Buffer.concat(chunks).toString("utf8");
-  assert.match(out, /rel="manifest"/);
-  assert.ok(out.indexOf("manifest") < out.indexOf("</head>"));
+  assert.doesNotMatch(out, /__grok\/manifest\.webmanifest/);
+  assert.ok(out.indexOf("apple-mobile-web-app-title") < out.indexOf("</head>"));
   assert.match(out, /<body>hello<\/body>/);
   assert.deepEqual(injector.flush(), []);
 });
@@ -458,7 +469,7 @@ test("streaming injector falls back when no </head> is seen", () => {
   const injector = createHeadInjector();
   assert.deepEqual(injector.push("<html><head>"), []);
   const out = Buffer.concat(injector.flush()).toString("utf8");
-  assert.match(out, /rel="manifest"/);
+  assert.doesNotMatch(out, /__grok\/manifest\.webmanifest/);
 });
 
 test("detects install query", () => {

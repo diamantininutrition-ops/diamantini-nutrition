@@ -7,6 +7,78 @@ var headers = ((m) => function headersRouteRule(event) {
 	for (const [key, value] of Object.entries(m.options || {})) event.res.headers.set(key, value);
 });
 //#endregion
+//#region scripts/unique-og.mjs
+/**
+* The platform head injector strips og:title, og:description and og:url, then
+* writes one site-wide title. This restores the page title, meta description
+* and canonical URL onto those three tags. Idempotent.
+*/
+var OG_IMAGE = "https://diamantini-nutrition.fr/og.jpg";
+var AMP = "&amp;";
+var LT = "&lt;";
+var GT = "&gt;";
+var QUOT = "&quot;";
+function escapeHtml$1(value) {
+	return String(value).replaceAll("&", AMP).replaceAll("<", LT).replaceAll(">", GT).replaceAll("\"", QUOT);
+}
+function unescapeHtml$1(value) {
+	return String(value).replaceAll(LT, "<").replaceAll(GT, ">").replaceAll(QUOT, "\"").replaceAll("&#39;", "'").replaceAll("&#x27;", "'").replaceAll("&#X27;", "'").replaceAll(AMP, "&");
+}
+function readTitle(html) {
+	const match = String(html).match(/<title\b[^>]*>([^<]*)<\/title>/i);
+	return match ? unescapeHtml$1(match[1]).trim() : "";
+}
+function readMetaContent(html, attr, key) {
+	const re = new RegExp(`<meta\\b(?=[^>]*\\b${attr}\\s*=\\s*["']${key}["'])(?=[^>]*\\bcontent\\s*=\\s*["']([^"']*)["'])[^>]*>`, "i");
+	const match = String(html).match(re);
+	return match ? unescapeHtml$1(match[1]).trim() : "";
+}
+function readCanonical(html) {
+	const match = String(html).match(/<link\b(?=[^>]*\brel\s*=\s*["']canonical["'])(?=[^>]*\bhref\s*=\s*["']([^"']+)["'])[^>]*>/i);
+	return match ? unescapeHtml$1(match[1]).trim() : "";
+}
+function setMeta(html, attr, key, content) {
+	const re = new RegExp(`<meta\\b(?=[^>]*\\b${attr}\\s*=\\s*["']${key}["'])[^>]*>`, "gi");
+	const stripped = html.replace(re, "");
+	const tag = `<meta ${attr}="${key}" content="${escapeHtml$1(content)}">`;
+	if (/<\/head>/i.test(stripped)) return stripped.replace(/<\/head>/i, `${tag}</head>`);
+	return stripped;
+}
+function applyUniqueOg(html) {
+	if (typeof html !== "string" || !/<\/head>/i.test(html)) return html;
+	const title = readTitle(html);
+	const description = readMetaContent(html, "name", "description");
+	const url = readCanonical(html);
+	let next = html;
+	if (title) next = setMeta(next, "property", "og:title", title);
+	if (description) next = setMeta(next, "property", "og:description", description);
+	if (url) next = setMeta(next, "property", "og:url", url);
+	next = setMeta(next, "property", "og:image", OG_IMAGE);
+	next = setMeta(next, "property", "og:locale", "fr_FR");
+	next = setMeta(next, "name", "twitter:card", "summary_large_image");
+	return next;
+}
+//#endregion
+//#region server/middleware/00-unique-og.ts
+/**
+* Runs before grok-pwa (alphabetical) so it sees the injected HTML and
+* puts the page title, description and canonical back on og:title,
+* og:description and og:url.
+*/
+async function uniqueOgMiddleware(event, next) {
+	if ((event.req.method ?? "GET").toUpperCase() !== "GET") return next();
+	const result = await next();
+	if (!(result instanceof Response) || !result.body || !String(result.headers.get("content-type") ?? "").includes("text/html")) return result;
+	const html = applyUniqueOg(await result.text());
+	const headers = new Headers(result.headers);
+	headers.delete("content-length");
+	return new Response(html, {
+		status: result.status,
+		statusText: result.statusText,
+		headers
+	});
+}
+//#endregion
 //#region scripts/install-page.html?raw
 var install_page_default = "<!DOCTYPE html>\n<html lang=\"en\" class=\"device-desktop\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta\n      name=\"viewport\"\n      content=\"width=device-width, initial-scale=1, viewport-fit=cover\"\n    />\n    <meta name=\"color-scheme\" content=\"dark\" />\n    <meta name=\"theme-color\" content=\"#000000\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\" />\n    <meta name=\"apple-mobile-web-app-title\" content=\"{{APP_NAME}}\" />\n    <title>Add {{APP_NAME}} to your Home Screen</title>\n    <link rel=\"manifest\" href=\"/__grok/manifest.webmanifest\" />\n    <link rel=\"apple-touch-icon\" href=\"/__grok/icon-180.png\" />\n    <link rel=\"stylesheet\" href=\"/__grok/install/styles.css\" />\n    <script>\n      (function () {\n        var ua = navigator.userAgent || \"\";\n        var touch = navigator.maxTouchPoints || 0;\n        var isiPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && touch > 1);\n        var isiPhone = /iPhone|iPod/.test(ua);\n        var isIOS = isiPhone || isiPad;\n        var isAndroid = /Android/i.test(ua);\n        var isAndroidPhone = isAndroid && /Mobile/i.test(ua);\n        var isAndroidTablet = isAndroid && !/Mobile/i.test(ua);\n        var minSide = Math.min(screen.width || 0, screen.height || 0);\n        var maxSide = Math.max(screen.width || 0, screen.height || 0);\n\n        var type = \"desktop\";\n        if (isiPhone) type = \"phone\";\n        else if (isiPad || isAndroidTablet) type = \"tablet\";\n        else if (isAndroidPhone) type = \"phone\";\n        else if (touch > 0 && minSide > 0 && minSide <= 500) type = \"phone\";\n        else if (touch > 0 && minSide > 500 && maxSide <= 1400) type = \"tablet\";\n\n        var iosMajor = null;\n        var osToken = null;\n        var safariToken = null;\n        var iphoneOs = ua.match(/iPhone OS (\\d+)[._]/);\n        var ipadOs = ua.match(/CPU OS (\\d+)[._](\\d+) like Mac OS X/);\n        var safariVer = ua.match(/Version\\/(\\d+)[._]/);\n        if (iphoneOs) osToken = parseInt(iphoneOs[1], 10);\n        else if (ipadOs) osToken = parseInt(ipadOs[1], 10);\n        if (isIOS && safariVer) safariToken = parseInt(safariVer[1], 10);\n        if (osToken != null || safariToken != null) {\n          iosMajor = Math.max(osToken || 0, safariToken || 0);\n        }\n\n        var root = document.documentElement;\n        var classes = [\"device-\" + type];\n        if (iosMajor != null) {\n          root.dataset.ios = String(iosMajor);\n          classes.push(iosMajor >= 27 ? \"ios-27-plus\" : \"ios-below-27\");\n        }\n        root.className = classes.join(\" \");\n      })();\n    <\/script>\n  </head>\n  <body>\n    <div class=\"page\">\n      <header class=\"powered\" aria-label=\"Powered by Grok\">\n        <span class=\"powered-by\">Powered by</span>\n        <span class=\"powered-brand\">\n          <img\n            class=\"grok-logo\"\n            src=\"/__grok/install/assets/homescreen/logo-grok.svg\"\n            width=\"14\"\n            height=\"14\"\n            alt=\"\"\n          />\n          <span class=\"powered-grok\">Grok</span>\n        </span>\n      </header>\n\n      <main class=\"content\">\n        <div class=\"ob\" aria-hidden=\"true\">\n          <img\n            class=\"ob-img ob-phone\"\n            src=\"/__grok/install/assets/homescreen/ob-phone.png\"\n            width=\"338\"\n            height=\"294\"\n            alt=\"\"\n          />\n          <img\n            class=\"ob-img ob-ipad\"\n            src=\"/__grok/install/assets/homescreen/ob-ipad.png\"\n            width=\"634\"\n            height=\"294\"\n            alt=\"\"\n          />\n        </div>\n\n        <section class=\"copy\">\n          <h1>Add {{APP_NAME}} to your&nbsp;Home&nbsp;Screen</h1>\n\n          <div class=\"steps\">\n            <p class=\"step step-tap step-ios27\">\n              <span class=\"muted\">Tap</span>\n              <span class=\"glass glass--icon\" aria-hidden=\"true\">\n                <img src=\"/__grok/install/assets/homescreen/glass-puzzle.svg\" width=\"24\" height=\"24\" alt=\"\" />\n              </span>\n              <span class=\"muted loc loc-phone\">in the bottom bar, then</span>\n              <span class=\"muted loc loc-ipad\">in the tool bar, then</span>\n              <span class=\"glass glass--icon\" aria-hidden=\"true\">\n                <img src=\"/__grok/install/assets/homescreen/glass-share.svg\" width=\"24\" height=\"24\" alt=\"\" />\n              </span>\n            </p>\n\n            <p class=\"step step-tap step-ios-legacy\">\n              <span class=\"muted\">Tap</span>\n              <span class=\"glass glass--icon\" aria-hidden=\"true\">\n                <img src=\"/__grok/install/assets/homescreen/glass-share.svg\" width=\"24\" height=\"24\" alt=\"\" />\n              </span>\n              <span class=\"muted loc loc-phone\">in the bottom bar</span>\n              <span class=\"muted loc loc-ipad\">in the tool bar</span>\n            </p>\n\n            <p class=\"step step-select\">\n              <span class=\"muted\">Select</span>\n              <span class=\"add-label\">\n                <img\n                  class=\"plus-icon\"\n                  src=\"/__grok/install/assets/homescreen/plus.svg\"\n                  width=\"16\"\n                  height=\"16\"\n                  alt=\"\"\n                />\n                <span class=\"add-text\">Add to Home Screen</span>\n              </span>\n            </p>\n          </div>\n        </section>\n      </main>\n\n      <main class=\"content content-desktop\">\n        <section class=\"copy\">\n          <h1>Open this link on your iPhone&nbsp;or&nbsp;iPad</h1>\n          <p class=\"desktop-note\">\n            This page shows how to add {{APP_NAME}} to an iOS Home Screen.\n          </p>\n          <a class=\"desktop-open\" href=\"{{APP_URL}}\">Open {{APP_NAME}}</a>\n        </section>\n      </main>\n    </div>\n  </body>\n</html>\n";
 //#endregion
@@ -136,8 +208,6 @@ function renderWebManifest(hostHeader) {
 }
 function grokPwaHeadTags(appName = DEFAULT_APP_NAME) {
 	return [
-		["manifest", "<link rel=\"manifest\" href=\"/__grok/manifest.webmanifest\">"],
-		["apple-touch-icon", "<link rel=\"apple-touch-icon\" href=\"/__grok/icon-180.png\">"],
 		["apple-mobile-web-app-title", `<meta name="apple-mobile-web-app-title" content="${escapeHtml(appName)}">`],
 		["apple-mobile-web-app-status-bar-style", "<meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\">"],
 		["theme-color", "<meta name=\"theme-color\" content=\"#000000\">"]
@@ -274,25 +344,10 @@ function grokOgHeadTags({ host = "", appName = DEFAULT_APP_NAME, site = {}, docu
 function stripGrokExtensionsScript(html) {
 	return String(html).replace(/<script\b[^>]*\bsrc\s*=\s*["'][^"']*\/grok-app-builder\/extensions\.js[^"']*["'][^>]*>\s*<\/script>/gi, "");
 }
-var PAGE_SHARE_KEYS = /* @__PURE__ */ new Set([
-	"og:title",
-	"og:description",
-	"og:type",
-	"og:url",
-	"og:site_name",
-	"og:image",
-	"og:locale",
-	"twitter:title",
-	"twitter:description"
-]);
 function stripShareMetaTags(html) {
 	return String(html).replace(/<meta\b[^>]*>/gi, (tag) => {
 		const attrs = [...tag.matchAll(/\b(?:property|name)\s*=\s*["']([^"']+)["']/gi)];
-		for (const match of attrs) {
-			const key = String(match[1]).toLowerCase();
-			if (PAGE_SHARE_KEYS.has(key)) return tag;
-			if (SHARE_META_KEYS.has(key)) return "";
-		}
+		for (const match of attrs) if (SHARE_META_KEYS.has(String(match[1]).toLowerCase())) return "";
 		return tag;
 	});
 }
@@ -324,30 +379,21 @@ function injectGrokPwaHead(html, ctx = {}) {
 	const documentTitle = titleFromDocument(html);
 	const appName = resolveOgTitle(site, ctx.appName ?? "Grok App", host, documentTitle);
 	let next = stripShareMetaTags(html);
+	next = next.replace(/<link\b[^>]*href=["']\/__grok\/manifest\.webmanifest["'][^>]*>/gi, "");
+	next = next.replace(/<link\b[^>]*href=["']\/__grok\/icon-180\.png["'][^>]*>/gi, "");
 	if (!readGrokExtensionsEnabled()) next = stripGrokExtensionsScript(next);
 	const missing = grokPwaHeadTags(appName).filter(([key]) => {
-		if (key === "manifest") {
-			if (next.includes("href=\"/favicon.ico\"") || next.includes("href='/favicon.ico'")) return false;
-			return !next.includes("href=\"/__grok/manifest.webmanifest\"");
-		}
-		if (key === "apple-touch-icon") {
-			if (/rel=["']apple-touch-icon["']/i.test(next)) return false;
-			return !next.includes("href=\"/__grok/icon-180.png\"");
-		}
+		if (key === "manifest") return !next.includes("href=\"/__grok/manifest.webmanifest\"");
+		if (key === "apple-touch-icon") return !next.includes("href=\"/__grok/icon-180.png\"");
 		return !next.includes(`name="${key}"`);
 	}).map(([, tag]) => tag);
-	const ogTags = grokOgHeadTags({
+	next = insertAfterHeadOpen(next, grokOgHeadTags({
 		host,
 		appName,
 		site,
 		documentTitle,
 		cwd
-	}).filter((tag) => {
-		const key = tag.match(/\b(?:property|name)="([^"]+)"/i)?.[1]?.toLowerCase();
-		if (!key) return true;
-		return !next.toLowerCase().includes(`property="${key}"`) && !next.toLowerCase().includes(`name="${key}"`);
-	});
-	next = insertAfterHeadOpen(next, ogTags.join(""));
+	}).join(""));
 	if (readGrokExtensionsEnabled() && !next.includes("/grok-app-builder/extensions.js")) missing.push(...grokExtensionsHeadTags(projectId));
 	else if (projectId && !next.includes("name=\"grok-project-id\"")) missing.push(`<meta name="grok-project-id" content="${escapeHtml(projectId)}">`);
 	if (projectId && !next.includes("property=\"grok:app_id\"") && !next.includes("property='grok:app_id'")) missing.push(`<meta property="grok:app_id" content="${escapeHtml(projectId)}">`);
@@ -356,8 +402,9 @@ function injectGrokPwaHead(html, ctx = {}) {
 		if (!(next.includes("property=\"x:creator\" content=") || next.includes("property='x:creator' content="))) missing.push(creatorTags[0]);
 		if (!next.includes("property=\"x:creator:id\"")) missing.push(creatorTags[1]);
 	}
-	if (missing.length === 0) return next;
-	return insertBeforeHeadClose(next, missing.join(""));
+	if (missing.length > 0) next = insertBeforeHeadClose(next, missing.join(""));
+	if (/rel=["']canonical["']/i.test(next)) next = applyUniqueOg(next);
+	return next;
 }
 function findHeadClose(buf) {
 	return buf.toString("latin1").search(/<\/head>/i);
@@ -506,7 +553,7 @@ var findRoute = /* @__PURE__ */ (() => {
 		};
 	});
 })();
-var globalMiddleware = [toEventHandler(grokPwaMiddleware)].filter(Boolean);
+var globalMiddleware = [toEventHandler(uniqueOgMiddleware), toEventHandler(grokPwaMiddleware)].filter(Boolean);
 //#endregion
 //#region node_modules/nitro/dist/runtime/internal/error/prod.mjs
 var errorHandler = (error, event) => {
