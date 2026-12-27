@@ -142,8 +142,8 @@ export function MentionsLegales() {
       <h2>Données personnelles et cookies</h2>
       <p>
         Le traitement des données personnelles et l’usage des cookies sont décrits dans la{" "}
-        <a href="/politique-de-confidentialite" className="focus-ring">politique de confidentialité</a> et la
-        page <a href="/cookies" className="focus-ring">Gestion des cookies</a>.
+        <a href="/politique-de-confidentialite/" className="focus-ring">politique de confidentialité</a> et la
+        page <a href="/cookies/" className="focus-ring">Gestion des cookies</a>.
       </p>
     </LegalPage>
   );
@@ -196,7 +196,7 @@ export function PolitiqueConfidentialite() {
       </ul>
       <p>
         Le site ne dépose pas de cookies publicitaires ni de cookies de mesure d’audience. Pour plus de
-        détails, voir la page <a href="/cookies" className="focus-ring">Gestion des cookies</a>.
+        détails, voir la page <a href="/cookies/" className="focus-ring">Gestion des cookies</a>.
       </p>
       <h3>Ce que ce formulaire ne collecte pas</h3>
       <p>
@@ -366,7 +366,7 @@ export function GestionCookies() {
       </p>
       <p>
         Pour les données personnelles collectées par ailleurs (formulaire de contact), voir la{" "}
-        <a href="/politique-de-confidentialite" className="focus-ring">politique de confidentialité</a>.
+        <a href="/politique-de-confidentialite/" className="focus-ring">politique de confidentialité</a>.
       </p>
     </LegalPage>
   );

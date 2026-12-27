@@ -1,7 +1,7 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { J as require_react, q as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { o as Menu, t as X } from "../_libs/lucide-react.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/site-header-69vo0U8O.js
+//#region node_modules/.nitro/vite/services/ssr/assets/site-header-CVGr28nq.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var RDV = "https://www.doctolib.fr/dieteticien/metz/valentin-diamantini/booking/specialities";
@@ -14,7 +14,7 @@ var nav = [
 		label: "Spécialités"
 	},
 	{
-		href: "/sante-au-travail",
+		href: "/sante-au-travail/",
 		label: "Santé au travail"
 	},
 	{
@@ -297,7 +297,7 @@ function ContactForm() {
 							"Vos nom, prénom, adresse e-mail, objet et message sont utilisés uniquement pour répondre à votre demande. Merci de ne pas y inscrire de données de santé (antécédents, diagnostics, traitements, etc.). Pour en savoir plus et exercer vos droits :",
 							" ",
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-								href: "/politique-de-confidentialite",
+								href: "/politique-de-confidentialite/",
 								className: "focus-ring font-semibold text-lime underline underline-offset-2",
 								children: "politique de confidentialité"
 							}),
@@ -325,7 +325,7 @@ var siteLinks = [
 		label: "Contact"
 	},
 	...specialties.map((item) => ({
-		href: `/${item.page}`,
+		href: `/${item.page}/`,
 		label: item.title
 	}))
 ];
@@ -367,6 +367,14 @@ function SiteFooter() {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "mt-2 text-paper/85",
 							children: "5 Rue Xavier Roussel, 57050 Metz"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-2 text-paper/85",
+							children: "Zone couverte : Metz et agglomération messine (Montigny-lès-Metz, Le Ban-Saint-Martin, Longeville-lès-Metz, Marly, Woippy, Saint-Julien-lès-Metz, Moulins-lès-Metz)."
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-2 text-paper/85",
+							children: "Horaires : lundi, mardi et vendredi de 9h à 19h."
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 							className: "mt-2",
@@ -418,17 +426,17 @@ function SiteFooter() {
 						className: "mt-4 space-y-2",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-								href: "/mentions-legales",
+								href: "/mentions-legales/",
 								className: linkClass,
 								children: "Mentions légales"
 							}) }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-								href: "/politique-de-confidentialite",
+								href: "/politique-de-confidentialite/",
 								className: linkClass,
 								children: "Politique de confidentialité"
 							}) }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-								href: "/cookies",
+								href: "/cookies/",
 								className: linkClass,
 								children: "Gestion des cookies"
 							}) })

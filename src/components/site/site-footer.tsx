@@ -8,7 +8,7 @@ const siteLinks = [
   ...nav.filter((item) => item.href !== "/#contact"),
   { href: "/#avis", label: "Avis" },
   { href: "/#contact", label: "Contact" },
-  ...specialties.map((item) => ({ href: `/${item.page}`, label: item.title })),
+  ...specialties.map((item) => ({ href: `/${item.page}/`, label: item.title })),
 ];
 
 const linkClass = "focus-ring text-paper/80 hover:text-lime";
@@ -30,6 +30,11 @@ export function SiteFooter() {
           <h2 className="font-serif text-xl">Contact</h2>
           <p className="mt-4 text-paper/85">Valentin Diamantini – Diététicien-nutritionniste</p>
           <p className="mt-2 text-paper/85">5 Rue Xavier Roussel, 57050 Metz</p>
+          <p className="mt-2 text-paper/85">
+            Zone couverte : Metz et agglomération messine (Montigny-lès-Metz, Le Ban-Saint-Martin,
+            Longeville-lès-Metz, Marly, Woippy, Saint-Julien-lès-Metz, Moulins-lès-Metz).
+          </p>
+          <p className="mt-2 text-paper/85">Horaires : lundi, mardi et vendredi de 9h à 19h.</p>
           <p className="mt-2">
             Téléphone :{" "}
             <a href={`tel:${PHONE_TEL}`} className={linkClass}>
@@ -67,17 +72,17 @@ export function SiteFooter() {
           <h2 className="font-serif text-xl">Informations légales</h2>
           <ul className="mt-4 space-y-2">
             <li>
-              <a href="/mentions-legales" className={linkClass}>
+              <a href="/mentions-legales/" className={linkClass}>
                 Mentions légales
               </a>
             </li>
             <li>
-              <a href="/politique-de-confidentialite" className={linkClass}>
+              <a href="/politique-de-confidentialite/" className={linkClass}>
                 Politique de confidentialité
               </a>
             </li>
             <li>
-              <a href="/cookies" className={linkClass}>
+              <a href="/cookies/" className={linkClass}>
                 Gestion des cookies
               </a>
             </li>

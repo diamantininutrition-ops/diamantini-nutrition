@@ -1,6 +1,6 @@
 import { q as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-import { i as SiteHeader, r as SiteFooter } from "./site-header-69vo0U8O.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/legal-page-DJ1ztr92.js
+import { i as SiteHeader, r as SiteFooter } from "./site-header-CVGr28nq.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/legal-page-DoO4Ya7a.js
 var import_jsx_runtime = require_jsx_runtime();
 function LegalPage({ title, children }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
@@ -142,13 +142,13 @@ function MentionsLegales() {
 				"Le traitement des données personnelles et l’usage des cookies sont décrits dans la",
 				" ",
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-					href: "/politique-de-confidentialite",
+					href: "/politique-de-confidentialite/",
 					className: "focus-ring",
 					children: "politique de confidentialité"
 				}),
 				" et la page ",
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-					href: "/cookies",
+					href: "/cookies/",
 					className: "focus-ring",
 					children: "Gestion des cookies"
 				}),
@@ -197,7 +197,7 @@ function PolitiqueConfidentialite() {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
 				"Le site ne dépose pas de cookies publicitaires ni de cookies de mesure d’audience. Pour plus de détails, voir la page ",
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-					href: "/cookies",
+					href: "/cookies/",
 					className: "focus-ring",
 					children: "Gestion des cookies"
 				}),
@@ -343,7 +343,7 @@ function GestionCookies() {
 				"Pour les données personnelles collectées par ailleurs (formulaire de contact), voir la",
 				" ",
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-					href: "/politique-de-confidentialite",
+					href: "/politique-de-confidentialite/",
 					className: "focus-ring",
 					children: "politique de confidentialité"
 				}),

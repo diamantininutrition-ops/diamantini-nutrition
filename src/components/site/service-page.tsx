@@ -504,6 +504,15 @@ export function ServicePage({ page }: { page: ServicePageData }) {
                   ) : null}
                 </div>
               </div>
+              {page.slug === "perte-de-poids" &&
+              section.blocks.some((block) => block.type === "cta" && block.kind === "end") ? (
+                <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-6 text-muted">
+                  Consultation 60 € : 1 h pour le bilan initial, 45 min à 1 h pour les suivis. Au cabinet, 5 rue Xavier
+                  Roussel à Metz, ou en téléconsultation. Zone couverte : Metz et agglomération messine
+                  (Montigny-lès-Metz, Le Ban-Saint-Martin, Longeville-lès-Metz, Marly, Woippy, Saint-Julien-lès-Metz,
+                  Moulins-lès-Metz).
+                </p>
+              ) : null}
               {section.blocks.some((block) => block.type === "cta" && block.kind === "end") ? <Cta kind="end" calm={calm} /> : null}
             </section>
           );

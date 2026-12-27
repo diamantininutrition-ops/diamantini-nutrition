@@ -1,8 +1,8 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { J as require_react, q as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { a as Minus, i as Plus, l as ChevronRight, u as ChevronLeft } from "../_libs/lucide-react.mjs";
-import { a as faqs, i as SiteHeader, n as STRONGDIET, o as reviews, r as SiteFooter, s as specialties, t as RDV } from "./site-header-69vo0U8O.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-CBnPXht3.js
+import { a as faqs, i as SiteHeader, n as STRONGDIET, o as reviews, r as SiteFooter, s as specialties, t as RDV } from "./site-header-CVGr28nq.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-CnLlJmcd.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var offers = [
@@ -133,7 +133,7 @@ function Specialties() {
 								children: item.detail
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-								href: `/${item.page}`,
+								href: `/${item.page}/`,
 								className: "focus-ring mt-auto inline-flex min-h-11 items-center justify-center rounded-full border-0 bg-[#8ecfff] px-5 py-2.5 text-sm font-semibold text-[#102a3a] no-underline",
 								children: "En savoir plus"
 							})

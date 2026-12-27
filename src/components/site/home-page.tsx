@@ -116,7 +116,7 @@ function Specialties() {
                 <p className="mt-4 text-[15px] leading-relaxed text-muted lg:mt-5">{item.lead}</p>
                 <p className="mt-4 text-[15px] leading-relaxed text-muted italic lg:mt-5">{item.detail}</p>
                 <a
-                  href={`/${item.page}`}
+                  href={`/${item.page}/`}
                   className="focus-ring mt-auto inline-flex min-h-11 items-center justify-center rounded-full border-0 bg-[#8ecfff] px-5 py-2.5 text-sm font-semibold text-[#102a3a] no-underline"
                 >
                   En savoir plus

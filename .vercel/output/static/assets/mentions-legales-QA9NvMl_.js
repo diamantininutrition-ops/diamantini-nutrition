@@ -1,0 +1,1 @@
+import{n as e}from"./legal-page-UjKe-wNI.js";var t=e;export{t as component};

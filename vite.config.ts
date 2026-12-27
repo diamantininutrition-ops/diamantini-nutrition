@@ -177,6 +177,8 @@ export default defineConfig(({ command, isPreview }) => ({
           const bare = path.replace(/\/$/, "");
           // Static HTML in public/ must stay the GitHub Pages redirect.
           if (bare === "/mentionslegales" || bare === "/politiquedeconfidentialite") return false;
+          // /page and /page/ both write the same index.html. Keep one write.
+          if (path.length > 1 && path.endsWith("/")) return false;
           return true;
         },
       },
