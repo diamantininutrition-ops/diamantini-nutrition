@@ -1,7 +1,7 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { J as require_react, q as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { o as Menu, t as X } from "../_libs/lucide-react.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/site-header-CVGr28nq.js
+//#region node_modules/.nitro/vite/services/ssr/assets/site-header-BBMIRo-J.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var RDV = "https://www.doctolib.fr/dieteticien/metz/valentin-diamantini/booking/specialities";
@@ -97,7 +97,7 @@ var faqs = [
 	},
 	{
 		q: "Quel professionnel pour perdre du poids ?",
-		a: "Pour toute perte de poids, un rééquilibrage alimentaire ou une rééducation alimentaire peuvent être suffisants pour entamer une diminution pondérale durable. Cette demande se fait par une prise de rendez-vous auprès d’un diététicien diplômé d’État. Dans certains cas, un médecin nutritionniste peut accompagner le patient lorsqu’une pathologie complémentaire s’associe à une demande de perte de poids. Le travail du diététicien est plus concret et ciblé sur les besoins du patient, ce qui fait que la collaboration avec le médecin nutritionniste augmente les chances de réussites nutritionnelles."
+		a: "Pour toute perte de poids, un équilibre alimentaire ou une rééducation alimentaire peuvent être suffisants pour entamer une diminution pondérale durable. Cette demande se fait par une prise de rendez-vous auprès d’un diététicien diplômé d’État. Dans certains cas, un médecin nutritionniste peut accompagner le patient lorsqu’une pathologie complémentaire s’associe à une demande de perte de poids. Le travail du diététicien est plus concret et ciblé sur les besoins du patient, ce qui fait que la collaboration avec le médecin nutritionniste augmente les chances de réussites nutritionnelles."
 	},
 	{
 		q: "Qui est remboursé entre le nutritionniste ou le diététicien ?",
@@ -130,7 +130,7 @@ var reviews = [
 	{
 		text: "Valentin Diamantini est un excellent diététicien. Pour avoir suivi ses conseils, j’ai obtenu de très bons résultats, sans aucune frustration. J’avais un gros a priori de départ et pensais devoir subir les aléas des régimes traditionnels. Mais bien au contraire, j’ai rencontré quelqu’un qui transmet le goût, quelqu’un qui donne envie de bien manger. Merci Valentin !",
 		name: "Marc D.",
-		reason: "rééquilibrage alimentaire"
+		reason: "équilibre alimentaire"
 	},
 	{
 		text: "Après plusieurs régimes qui n’ont jamais porté leurs fruits, j’ai rencontré Valentin dans l’espoir de perdre mes kilos en trop sur le long terme, en évitant l’effet yo-yo. Il a complètement changé ma relation avec l’alimentation en m’aidant à prendre conscience de mes comportements alimentaires. Je ne culpabilise plus du tout à me faire plaisir. Vous pouvez prendre rendez-vous les yeux fermés !",
@@ -363,6 +363,10 @@ function SiteFooter() {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "mt-4 text-paper/85",
 							children: "Valentin Diamantini – Diététicien-nutritionniste"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-2 text-paper/85",
+							children: "RPPS 10007715815"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "mt-2 text-paper/85",

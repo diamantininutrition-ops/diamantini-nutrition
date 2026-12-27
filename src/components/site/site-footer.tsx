@@ -29,6 +29,7 @@ export function SiteFooter() {
         <div>
           <h2 className="font-serif text-xl">Contact</h2>
           <p className="mt-4 text-paper/85">Valentin Diamantini – Diététicien-nutritionniste</p>
+          <p className="mt-2 text-paper/85">RPPS 10007715815</p>
           <p className="mt-2 text-paper/85">5 Rue Xavier Roussel, 57050 Metz</p>
           <p className="mt-2 text-paper/85">
             Zone couverte : Metz et agglomération messine (Montigny-lès-Metz, Le Ban-Saint-Martin,

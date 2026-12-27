@@ -280,6 +280,8 @@ var PAGE_SHARE_KEYS = /* @__PURE__ */ new Set([
 	"og:type",
 	"og:url",
 	"og:site_name",
+	"og:image",
+	"og:locale",
 	"twitter:title",
 	"twitter:description"
 ]);

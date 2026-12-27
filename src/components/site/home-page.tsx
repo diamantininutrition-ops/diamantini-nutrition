@@ -362,7 +362,7 @@ function Pricing() {
         <article className="flex flex-col rounded-3xl bg-paper px-8 py-10 text-center text-ink shadow-card">
           <h3 className="text-lg font-bold">Consultation diététique</h3>
           <p className="mt-2 text-6xl leading-none font-medium tracking-tight md:text-7xl">60€</p>
-          <p className="mt-3 italic text-apple">Durée 45 minutes à 1 heure</p>
+          <p className="mt-3 italic text-apple">60 € · Bilan initial : 1 heure, suivi : 45 minutes à 1 heure</p>
           <ul className="mt-6 space-y-3 text-sm md:text-base">
             {offers.map((line) => (
               <li key={line}>{line}</li>

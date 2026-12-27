@@ -55,6 +55,11 @@ const cabinet = {
     "@type": "Person",
     name: "Valentin Diamantini",
     jobTitle: "Diététicien-nutritionniste",
+    identifier: {
+      "@type": "PropertyValue",
+      propertyID: "RPPS",
+      value: "10007715815",
+    },
     sameAs: [
       "https://www.doctolib.fr/dieteticien/metz/valentin-diamantini",
       "https://www.madietenligne.fr/annuaire/valentin-diamantini",

@@ -1,8 +1,8 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { J as require_react, q as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { a as Minus, i as Plus, l as ChevronRight, u as ChevronLeft } from "../_libs/lucide-react.mjs";
-import { a as faqs, i as SiteHeader, n as STRONGDIET, o as reviews, r as SiteFooter, s as specialties, t as RDV } from "./site-header-CVGr28nq.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-CnLlJmcd.js
+import { a as faqs, i as SiteHeader, n as STRONGDIET, o as reviews, r as SiteFooter, s as specialties, t as RDV } from "./site-header-BBMIRo-J.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-8xV7DSZD.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var offers = [
@@ -462,7 +462,7 @@ function Pricing() {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "mt-3 italic text-apple",
-							children: "Durée 45 minutes à 1 heure"
+							children: "60 € · Bilan initial : 1 heure, suivi : 45 minutes à 1 heure"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
 							className: "mt-6 space-y-3 text-sm md:text-base",
