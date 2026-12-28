@@ -380,6 +380,10 @@ export function ValentinDiamantiniPage() {
             En savoir plus : <Int href="/nutrition-du-sport/">nutrition du sport à Metz</Int> et{" "}
             <Ext href={STRONGDIET}>StrongDiet</Ext>.
           </p>
+          <p className="mt-4 leading-8">
+            Voir aussi le parcours dédié à la nutrition du sport sur{" "}
+            <Ext href="https://www.strongdiet-nutrition.com/a-propos/">StrongDiet (À propos)</Ext>.
+          </p>
 
           <h2 className="font-calibri mt-14 text-3xl font-bold">Enseignement, interventions et références</h2>
           <ul className="mt-4 list-disc space-y-3 pl-5 leading-7">

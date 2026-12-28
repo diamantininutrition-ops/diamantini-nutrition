@@ -134,11 +134,10 @@ const profile = {
         },
       ],
       sameAs: [
-        "https://www.strongdiet-nutrition.com/",
+        "https://www.strongdiet-nutrition.com/a-propos/",
         "https://www.doctolib.fr/dieteticien/metz/valentin-diamantini",
         "https://www.madietenligne.fr/annuaire/valentin-diamantini",
         "https://www.linkedin.com/in/valentin-diamantini/",
-        "https://www.instagram.com/strongdiet_nutrition/",
       ],
     },
     {

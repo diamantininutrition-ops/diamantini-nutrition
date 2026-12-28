@@ -3,7 +3,7 @@ import { J as require_react, K as notFound, U as redirect, _ as createFileRoute,
 import { a as Minus, i as Plus, n as TriangleAlert } from "../_libs/lucide-react.mjs";
 import { a as faqs, i as SiteHeader, n as STRONGDIET, r as SiteFooter, t as RDV } from "./site-header-BOz3f84E.mjs";
 import { a as union, i as string, n as number, r as object, t as literal } from "../_libs/zod.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-BRr8vcw9.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-D_iWf2aj.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -1128,7 +1128,7 @@ function ServicePage({ page }) {
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SiteFooter, {})
 	] });
 }
-var $$splitComponentImporter$5 = () => import("../_slug-C2fU0iXL.mjs");
+var $$splitComponentImporter$5 = () => import("../_slug-hZ1RXz-a.mjs");
 function poidsFaq(blocks) {
 	const mainEntity = [];
 	let inFaq = false;
@@ -1495,7 +1495,7 @@ var Route$1 = createFileRoute("/sante-au-travail")({
 	}),
 	component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-var $$splitComponentImporter = () => import("./valentin-diamantini-OJfDZ9S4.mjs");
+var $$splitComponentImporter = () => import("./valentin-diamantini-Bt9KhMLU.mjs");
 var TITLE = "Valentin Diamantini, diététicien-nutritionniste à Metz : parcours et diplômes";
 var DESCRIPTION = "Parcours, diplômes et expertises de Valentin Diamantini, diététicien à Metz : hôpital Robert Schuman, obésité/TMO, MICI, oncologie et nutrition du sport.";
 var URL$1 = "https://diamantini-nutrition.fr/valentin-diamantini/";
@@ -1664,11 +1664,10 @@ var profile = {
 				}
 			],
 			sameAs: [
-				"https://www.strongdiet-nutrition.com/",
+				"https://www.strongdiet-nutrition.com/a-propos/",
 				"https://www.doctolib.fr/dieteticien/metz/valentin-diamantini",
 				"https://www.madietenligne.fr/annuaire/valentin-diamantini",
-				"https://www.linkedin.com/in/valentin-diamantini/",
-				"https://www.instagram.com/strongdiet_nutrition/"
+				"https://www.linkedin.com/in/valentin-diamantini/"
 			]
 		},
 		{

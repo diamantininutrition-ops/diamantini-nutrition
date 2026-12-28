@@ -1,36 +1,28 @@
-Diamantini Nutrition : Valentin Diamantini, Diététicien-Nutritionniste à Metz
+# Diamantini Nutrition : Valentin Diamantini, Diététicien-Nutritionniste à Metz
 
-Cabinet de diététique et nutrition à Metz (Moselle). Accompagnement fondé sur la science et l'approche comportementale, sans régime restrictif : perte de poids durable, équilibre alimentaire, troubles digestifs (SII), troubles du comportement alimentaire (TCA), maladies chroniques et nutrition du sport.
+> Cabinet de diététique et nutrition à Metz (Moselle). Accompagnement fondé sur la science et l'approche comportementale, sans régime restrictif : perte de poids durable, équilibre alimentaire, troubles digestifs (SII), troubles du comportement alimentaire (TCA), maladies chroniques et nutrition du sport.
 
-Informations pratiques
+## Informations pratiques
 
-Praticien : Valentin Diamantini, diététicien-nutritionniste diplômé d'État (RPPS 10007715815)
-Expérience institutionnelle : diététicien-nutritionniste au CREPS de Lorraine ; consultations pour la Ligue contre le cancer (comité de Moselle) depuis 2021
-Adresse : 5 rue Xavier Roussel, 57050 Metz, France
-Zone couverte : Metz et agglomération messine (Montigny-lès-Metz, Le Ban-Saint-Martin, Longeville-lès-Metz, Marly, Woippy, Saint-Julien-lès-Metz, Moulins-lès-Metz) + téléconsultation
-Tarif : 60 € la consultation (1 h pour le bilan initial, 45 min à 1 h pour le suivi)
-Horaires : lundi, mardi et vendredi de 9h00 à 19h00
-Téléphone : 07 82 59 31 10
-E-mail : diamantini.nutrition@gmail.com
-Prise de rendez-vous : https://www.doctolib.fr/dieteticien/metz/valentin-diamantini
-Nutrition du sport (StrongDiet) : https://www.strongdiet-nutrition.com/
+- **Praticien** : Valentin Diamantini, diététicien-nutritionniste diplômé d'État (RPPS 10007715815)
+- **Expérience institutionnelle** : diététicien-nutritionniste au CREPS de Lorraine ; consultations pour la Ligue contre le cancer (comité de Moselle) depuis 2021
+- **Adresse** : 5 rue Xavier Roussel, 57050 Metz, France
+- **Zone couverte** : Metz et agglomération messine (Montigny-lès-Metz, Le Ban-Saint-Martin, Longeville-lès-Metz, Marly, Woippy, Saint-Julien-lès-Metz, Moulins-lès-Metz) + téléconsultation
+- **Tarif** : 60 € la consultation (1 h pour le bilan initial, 45 min à 1 h pour le suivi)
+- **Horaires** : lundi, mardi et vendredi de 9h00 à 19h00
+- **Téléphone** : 07 82 59 31 10
+- **E-mail** : diamantini.nutrition@gmail.com
+- **Prise de rendez-vous** : [Doctolib](https://www.doctolib.fr/dieteticien/metz/valentin-diamantini)
+- **Nutrition du sport (StrongDiet)** : [StrongDiet](https://www.strongdiet-nutrition.com/) ([À propos](https://www.strongdiet-nutrition.com/a-propos/))
 
-Pages principales
+## Pages principales
 
-Accueil : https://diamantini-nutrition.fr/
-Diététicien nutritionniste à Metz : présentation du cabinet, approche, tarifs et questions fréquentes.
-Perte de poids à Metz : https://diamantini-nutrition.fr/perte-de-poids/
-Accompagnement perte de poids durable sans régime restrictif, surpoids et obésité, au cabinet ou en téléconsultation.
-Troubles digestifs et SII à Metz : https://diamantini-nutrition.fr/troubles-digestifs/
-Syndrome de l'intestin irritable, ballonnements, reflux et confort digestif.
-Équilibre alimentaire à Metz : https://diamantini-nutrition.fr/equilibre-alimentaire/
-Équilibre alimentaire adapté au quotidien.
-Nutrition et sport à Metz : https://diamantini-nutrition.fr/nutrition-du-sport/
-Accompagnement nutritionnel du sportif (en lien avec StrongDiet).
-Diabète et maladies chroniques à Metz : https://diamantini-nutrition.fr/maladies-chroniques-et-aigues/
-Prise en charge diététique des pathologies chroniques et aiguës.
-TCA à Metz : https://diamantini-nutrition.fr/approche-dietetique-et-tca/
-Hyperphagie, boulimie : accompagnement des troubles du comportement alimentaire.
-Santé au travail à Metz : https://diamantini-nutrition.fr/sante-au-travail/
-Ateliers et interventions de santé au travail en entreprise (Metz et Grand Est).
+- [Accueil](https://diamantini-nutrition.fr/) : diététicien nutritionniste à Metz, présentation du cabinet, approche, tarifs et questions fréquentes.
 - [Valentin Diamantini : parcours et diplômes](https://diamantini-nutrition.fr/valentin-diamantini/) : parcours professionnel, diplômes, expertises cliniques et nutrition du sport de Valentin Diamantini, diététicien-nutritionniste à Metz.
+- [Perte de poids à Metz](https://diamantini-nutrition.fr/perte-de-poids/) : accompagnement perte de poids durable sans régime restrictif, surpoids et obésité, au cabinet ou en téléconsultation.
+- [Troubles digestifs et SII à Metz](https://diamantini-nutrition.fr/troubles-digestifs/) : syndrome de l'intestin irritable, ballonnements, reflux et confort digestif.
+- [Équilibre alimentaire à Metz](https://diamantini-nutrition.fr/equilibre-alimentaire/) : équilibre alimentaire adapté au quotidien.
+- [Nutrition et sport à Metz](https://diamantini-nutrition.fr/nutrition-du-sport/) : accompagnement nutritionnel du sportif (en lien avec StrongDiet).
+- [Diabète et maladies chroniques à Metz](https://diamantini-nutrition.fr/maladies-chroniques-et-aigues/) : prise en charge diététique des pathologies chroniques et aiguës.
+- [TCA à Metz](https://diamantini-nutrition.fr/approche-dietetique-et-tca/) : hyperphagie, boulimie, accompagnement des troubles du comportement alimentaire.
+- [Santé au travail à Metz](https://diamantini-nutrition.fr/sante-au-travail/) : ateliers et interventions de santé au travail en entreprise (Metz et Grand Est).
