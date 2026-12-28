@@ -191,6 +191,7 @@ export default defineConfig(({ command, isPreview }) => ({
         { path: "/maladies-chroniques-et-aigues" },
         { path: "/approche-dietetique-et-tca" },
         { path: "/sante-au-travail" },
+        { path: "/valentin-diamantini" },
         { path: "/mentions-legales" },
         { path: "/politique-de-confidentialite" },
         { path: "/cookies" },

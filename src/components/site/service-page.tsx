@@ -513,6 +513,17 @@ export function ServicePage({ page }: { page: ServicePageData }) {
                   Moulins-lès-Metz).
                 </p>
               ) : null}
+              {["perte-de-poids", "nutrition-du-sport", "maladies-chroniques-et-aigues"].includes(page.slug) &&
+              section.blocks.some((block) => block.type === "cta" && block.kind === "end") ? (
+                <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-6 text-muted">
+                  <a
+                    href="/valentin-diamantini/"
+                    className="font-semibold text-ink underline decoration-[#2b78d6] underline-offset-2"
+                  >
+                    À propos de Valentin Diamantini : parcours et diplômes
+                  </a>
+                </p>
+              ) : null}
               {section.blocks.some((block) => block.type === "cta" && block.kind === "end") ? <Cta kind="end" calm={calm} /> : null}
             </section>
           );

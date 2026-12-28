@@ -347,7 +347,11 @@ function stripGrokExtensionsScript(html) {
 function stripShareMetaTags(html) {
 	return String(html).replace(/<meta\b[^>]*>/gi, (tag) => {
 		const attrs = [...tag.matchAll(/\b(?:property|name)\s*=\s*["']([^"']+)["']/gi)];
-		for (const match of attrs) if (SHARE_META_KEYS.has(String(match[1]).toLowerCase())) return "";
+		for (const match of attrs) {
+			const key = String(match[1]).toLowerCase();
+			if (key === "og:type") return tag;
+			if (SHARE_META_KEYS.has(key)) return "";
+		}
 		return tag;
 	});
 }
@@ -379,8 +383,6 @@ function injectGrokPwaHead(html, ctx = {}) {
 	const documentTitle = titleFromDocument(html);
 	const appName = resolveOgTitle(site, ctx.appName ?? "Grok App", host, documentTitle);
 	let next = stripShareMetaTags(html);
-	next = next.replace(/<link\b[^>]*href=["']\/__grok\/manifest\.webmanifest["'][^>]*>/gi, "");
-	next = next.replace(/<link\b[^>]*href=["']\/__grok\/icon-180\.png["'][^>]*>/gi, "");
 	if (!readGrokExtensionsEnabled()) next = stripGrokExtensionsScript(next);
 	const missing = grokPwaHeadTags(appName).filter(([key]) => {
 		if (key === "manifest") return !next.includes("href=\"/__grok/manifest.webmanifest\"");
@@ -402,8 +404,10 @@ function injectGrokPwaHead(html, ctx = {}) {
 		if (!(next.includes("property=\"x:creator\" content=") || next.includes("property='x:creator' content="))) missing.push(creatorTags[0]);
 		if (!next.includes("property=\"x:creator:id\"")) missing.push(creatorTags[1]);
 	}
-	if (missing.length === 0) return next;
-	return insertBeforeHeadClose(next, missing.join(""));
+	if (missing.length > 0) next = insertBeforeHeadClose(next, missing.join(""));
+	next = next.replace(/<link\b[^>]*href=["']\/__grok\/manifest\.webmanifest["'][^>]*>/gi, "");
+	next = next.replace(/<link\b[^>]*href=["']\/__grok\/icon-180\.png["'][^>]*>/gi, "");
+	return next;
 }
 function findHeadClose(buf) {
 	return buf.toString("latin1").search(/<\/head>/i);

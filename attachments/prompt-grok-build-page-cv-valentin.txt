@@ -1,0 +1,463 @@
+# Prompt Grok Build : page CV maître /valentin-diamantini/ sur diamantini-nutrition.fr
+
+Crée la page `https://diamantini-nutrition.fr/valentin-diamantini/` sur le site `diamantini-nutrition.fr`, avec son maillage interne, son JSON-LD, et mets à jour `/llms.txt` et `/sitemap.xml`.
+
+Publication en deux temps : publie d'abord `diamantini-nutrition.fr/valentin-diamantini/`, puis `strongdiet-nutrition.com/a-propos/` juste après.
+
+## Règles strictes (ne rien casser)
+- Ne modifie ni le design, ni la charte graphique, ni les textes éditoriaux des pages existantes. La nouvelle page reprend le design, l'en-tête, le pied de page, les polices, les couleurs et les composants du reste de `diamantini-nutrition.fr`.
+- Ne modifie **aucun** `<title>` ni aucun H1 des pages existantes, en particulier :
+  - `/perte-de-poids/` : `Perte de poids à Metz | Diététicien Valentin Diamantini`
+  - `/sante-au-travail/` : `Santé au travail à Metz | Diamantini Nutrition`
+- Ne touche pas aux pages de redirection des anciennes URL dans `public/` (`1361-2`, `1247-2`, `1258-2`, `contact`, `equilibre-alimentaire-4`, etc.).
+- Ne modifie pas `robots.txt`.
+- Conserve `VITE_GROK_EXTENSIONS: "0"` dans `.github/workflows/deploy.yml` et ne réintroduis aucun lien vers `/__grok/manifest.webmanifest`.
+- Ne cite jamais la marque de l'offre santé au travail : écris uniquement « Interventions en santé au travail, Grand Est, depuis 2021 ».
+- Ne mentionne jamais les anciens cabinets d'Essey-lès-Nancy ni d'Augny.
+- N'écris jamais « rééquilibrage alimentaire » : écris « équilibre alimentaire ».
+- N'indique pas la mention du DUT.
+- Tous les liens internes doivent avoir un slash final `/`.
+- N'ajoute **aucun** balisage `AggregateRating` ni `Review`.
+- N'utilise **pas** `@type: "Dietitian"` (inexistant dans Schema.org).
+
+## 1. Créer la page /valentin-diamantini/
+- URL canonique : `<link rel="canonical" href="https://diamantini-nutrition.fr/valentin-diamantini/">`
+- `<title>` : `Valentin Diamantini, diététicien-nutritionniste à Metz : parcours et diplômes`
+- `<meta name="description">` : `Parcours, diplômes et expertises de Valentin Diamantini, diététicien à Metz : hôpital Robert Schuman, obésité/TMO, MICI, oncologie et nutrition du sport.`
+- `og:title` : identique au `<title>` de la nouvelle page. `og:description` : `Parcours, diplômes et expertises de Valentin Diamantini, diététicien à Metz : hôpital Robert Schuman, obésité/TMO, MICI, oncologie et nutrition du sport.`. `og:url` : `https://diamantini-nutrition.fr/valentin-diamantini/`. `og:type` : `profile`. `og:locale` : `fr_FR`. `og:image` : `https://diamantini-nutrition.fr/og.jpg` (comme les autres pages).
+- Un seul H1, celui du texte ci-dessous. Hiérarchie H2 / H3 respectée.
+- Mini-FAQ : utilise des `<details>` / `<summary>` HTML natifs, sans JavaScript obligatoire, avec le style des accordéons existants du site si possible.
+
+## 2. Texte complet de la page (à intégrer tel quel)
+
+# Valentin Diamantini, diététicien-nutritionniste à Metz : parcours et diplômes
+
+Valentin Diamantini est diététicien-nutritionniste à Metz. Diplômé de l'IUT Nancy-Brabois et titulaire d'un diplôme interuniversitaire de nutrition clinique et métabolisme de l'Université Paris-Descartes, il a exercé plusieurs années en milieu hospitalier avant d'ouvrir son cabinet libéral à Metz en 2021. Il assure des consultations pour la Ligue contre le cancer, comité de Moselle, depuis 2021, et il est l'un des diététiciens-nutritionnistes référents du CREPS de Lorraine. Son activité de nutrition du sport est développée sous la marque StrongDiet.
+
+**Encadré : en bref**
+- **Nom** : Valentin Diamantini
+- **Profession** : diététicien-nutritionniste, diplômé d'État
+- **Numéro RPPS** : 10007715815
+- **Cabinet** : 5 rue Xavier Roussel, 57050 Metz
+- **Consultations** : au cabinet ou en téléconsultation
+- **Téléphone** : 07 82 59 31 10
+- **E-mail** : diamantini.nutrition@gmail.com
+- **Rendez-vous** : [Doctolib](https://www.doctolib.fr/dieteticien/metz/valentin-diamantini)
+- **Nutrition du sport** : [StrongDiet](https://www.strongdiet-nutrition.com/)
+
+## Parcours professionnel
+
+### Expérience hospitalière (2018-2023)
+- **2018-2019** : diététicien conseil, prestataire de nutrition à domicile (HOMEPERF). Suivi nutritionnel à domicile de patients atteints de cancers ou de maladies chroniques graves, nutrition entérale et parentérale, complémentation orale, coordination de la prise en charge de l'hôpital vers le domicile.
+- **2019** : diététicien hospitalier au Centre Hospitalier de Lunéville. Services de chirurgie digestive, de médecine et d'oncologie, suivi des troubles nutritionnels liés aux traitements oncologiques, réévaluation de la prise en charge de la dénutrition en oncologie.
+- **2019-2023** : diététicien à l'hôpital Robert Schuman (UNEOS), Metz, en chirurgie digestive, hépato-gastro-entérologie, oncologie et chirurgie bariatrique.
+  - Préparation périopératoire et élaboration de recommandations nutritionnelles en chirurgie digestive pour les patients atteints de pathologies intestinales, gastriques, des voies biliaires, pancréatiques et hépatiques.
+  - Implication dans la recherche clinique autour de ces recommandations.
+  - Élaboration de recommandations et protocoles nutritionnels en gastro-entérologie, notamment pour la maladie de Crohn, la rectocolite hémorragique (RCH) et les pancréatites.
+  - Chirurgie bariatrique : animation d'ateliers collectifs et consultations post-opératoires.
+  - Dépistage de la dénutrition et accompagnement en oncologie.
+  - Participation au développement de la réhabilitation améliorée après chirurgie (RAAC) en chirurgie digestive, avec les chirurgiens, les anesthésistes-réanimateurs et les services.
+  - Mise à jour des recommandations diététiques hospitalières, avec un focus sur les chirurgies carcinologiques.
+
+### Cabinet libéral à Metz (depuis 2021)
+Depuis 2021, Valentin Diamantini exerce en libéral à Metz, au cabinet du 5 rue Xavier Roussel. Il y reçoit des adultes, des enfants, des adolescents et des personnes âgées, pour une perte de poids, des troubles digestifs, des troubles du comportement alimentaire ou une maladie chronique.
+
+Il fait partie des premiers diététiciens en libéral à travailler dans le relais ville-hôpital sur la prise en charge du surpoids, de l'obésité et des traitements médicamenteux de l'obésité (TMO), dès leur sortie. Son accompagnement associe gestion comportementale de l'alimentation et prise en soin du surpoids et de l'obésité, dans un cadre médical pluridisciplinaire avec des structures spécialisées dans l'obésité.
+
+### Ligue contre le cancer, comité de Moselle (depuis 2021)
+Depuis 2021, Valentin Diamantini assure des consultations diététiques pour la Ligue contre le cancer, comité de Moselle. Il intervient aussi dans le cadre d'ateliers et de cours de cuisine, et accompagne la dénutrition liée au cancer.
+
+### DITEP de Lorry-lès-Metz (jusqu'en juin 2026)
+Diététicien au DITEP de Lorry-lès-Metz (CMSEA), sous convention, jusqu'en juin 2026. Il y est intervenu auprès d'enfants et d'adolescents présentant un TDAH (trouble déficit de l'attention avec ou sans hyperactivité), un TSA (trouble du spectre de l'autisme) ou des troubles de l'opposition. Ses missions comprenaient des consultations de jeunes, le travail sur les menus, un travail en binôme avec l'infirmière, ainsi que des conseils et des changements dans le dispositif. En décembre 2023, il y a animé une formation sur la néophobie alimentaire chez l'enfant, devant les équipes éducatives, médicales et paramédicales.
+
+## Diplômes et formations
+- DUT Génie biologique, option Diététique, IUT Nancy-Brabois, Université de Lorraine.
+- diplôme interuniversitaire Nutrition clinique et métabolisme, Université Paris-Descartes. Formation dédiée aux pathologies complexes et graves : pathologies digestives et hépatiques complexes, diabètes complexes, cas très complexes d'obésité et de surpoids avec troubles métaboliques et endocriniens associés, chirurgie bariatrique complexe.
+- Formation MICI, Association François Aupetit.
+- Éducation thérapeutique du patient (ETP), 40 heures, niveau 1, GRIEPS.
+- Programme Life Long Learning (LLL) de l'ESPEN.
+- DIU Nutrition et Activités Physiques et Sportives (NAPS), Université de Reims Champagne-Ardenne.
+
+Formation continue : nombreux séminaires sur les pathologies métaboliques (obésité, surpoids), la gestion des TCA, les thérapies cognitivo-comportementales (TCC) et la thérapie d'acceptation et d'engagement (ACT), et participation à des colloques sur l'obésité, le surpoids et la nutrition du sport.
+
+## Domaines d'expertise en diététique
+
+### Perte de poids, surpoids et obésité, y compris sous TMO
+Accompagnement de la perte de poids chez l'adulte, l'enfant, l'adolescent et la personne âgée, sans régime restrictif. Prise en charge du surpoids et de l'obésité, préparation et suivi de la chirurgie bariatrique, accompagnement sous traitement médicamenteux de l'obésité (TMO) en équipe pluridisciplinaire. Expérience de la chirurgie bariatrique acquise à l'hôpital Robert Schuman (ateliers collectifs et consultations post-opératoires).
+En savoir plus : [perte de poids à Metz](/perte-de-poids/).
+
+### Troubles digestifs, MICI et syndrome de l'intestin irritable
+Syndrome de l'intestin irritable, colopathie fonctionnelle, reflux, MICI (maladie de Crohn, rectocolite hémorragique), maladie cœliaque. À l'hôpital Robert Schuman, il a élaboré des recommandations et protocoles nutritionnels en gastro-entérologie, notamment pour la maladie de Crohn, la RCH et les pancréatites, et des recommandations en chirurgie digestive. Il a suivi une formation MICI auprès de l'Association François Aupetit.
+En savoir plus : [troubles digestifs à Metz](/troubles-digestifs/).
+
+### Troubles du comportement alimentaire (TCA)
+Boulimie, anorexie, hyperphagie, orthorexie, alimentation émotionnelle. Approche sans jugement, fondée sur la diététique comportementale et l'entretien motivationnel, complétée par des séminaires sur la gestion des TCA, les TCC et l'ACT.
+En savoir plus : [troubles du comportement alimentaire à Metz](/approche-dietetique-et-tca/).
+
+### Oncologie et parcours cancer
+Suivi nutritionnel des patients atteints de cancer, dépistage et prise en charge de la dénutrition, ateliers de cuisine thérapeutique et pédagogique. Expérience en oncologie chez un prestataire de nutrition à domicile (HOMEPERF), au Centre Hospitalier de Lunéville et à l'hôpital Robert Schuman. Consultations pour la Ligue contre le cancer, comité de Moselle, depuis 2021.
+En savoir plus : [maladies chroniques et aiguës à Metz](/maladies-chroniques-et-aigues/).
+
+### Diététique clinique et maladies chroniques
+Diabète, allergies et intolérances, dénutrition, chirurgies digestives, troubles hormonaux. Formation en nutrition clinique et métabolisme (DIU, Université Paris-Descartes) et en éducation thérapeutique du patient. Accompagnement nutritionnel des enfants et adolescents, notamment ceux présentant un TDAH ou un TSA.
+En savoir plus : [maladies chroniques et aiguës à Metz](/maladies-chroniques-et-aigues/).
+
+### Équilibre alimentaire
+Éducation et prévention en nutrition santé, pour comprendre ce que l'on mange et construire un équilibre alimentaire adapté au quotidien.
+En savoir plus : [équilibre alimentaire à Metz](/equilibre-alimentaire/).
+
+### Santé au travail
+Interventions en santé au travail, Grand Est, depuis 2021.
+En savoir plus : [santé au travail à Metz](/sante-au-travail/).
+
+## Approche : une diététique comportementale, sans régime restrictif
+L'approche de Valentin Diamantini repose sur la diététique comportementale et l'entretien motivationnel. Il ne propose pas de régime restrictif : les ajustements sont progressifs et réalistes, construits à partir des habitudes, des sensations et des contraintes du quotidien. Écoute, bienveillance et pédagogie guident chaque consultation, pour réconcilier équilibre alimentaire, mode de vie et plaisir de manger.
+
+## Nutrition du sport : StrongDiet, CREPS de Lorraine, INSEP et pôles
+Valentin Diamantini accompagne les sportifs sous la marque [StrongDiet](https://www.strongdiet-nutrition.com/) : performance, récupération, compétition, hydratation, gestion du poids et compléments alimentaires. Le programme « Préparation nutritionnelle A2P » s'adresse aux sportifs de haut niveau comme aux compétiteurs amateurs.
+
+- **[CREPS de Nancy](https://www.creps-nancy.fr/creps.equipe) / CREPS de Lorraine** (depuis 2023) : l'un des diététiciens-nutritionnistes référents. Suivi diététique de jeunes sportifs, notamment dans les pôles rugby, aviron et tir à l'arc et en sports collectifs. Élaboration de dispositifs d'optimisation des performances physiques et sportives chez les jeunes : hydratation, alimentation et choix alimentaires à visée d'éducation nutritionnelle.
+- **Pôle France Aviron** : diététicien, toujours en poste. Suivi des athlètes de haut niveau, élaboration des recommandations nutritionnelles pour la pratique de l'aviron pour l'équipe de France, optimisation nutritionnelle pour la prévention des blessures et la performance, conseil sur l'usage des compléments alimentaires.
+- **Pôle France Boxe** : diététicien. Mise en place de protocoles de nutrition pour les jeunes athlètes (récupération et gestion du poids).
+- **Pôle France Tir à l'arc** : diététicien. Élaboration des recommandations nutritionnelles pour la pratique du tir à l'arc pour l'équipe de France, optimisation des performances cognitives, gestion du sommeil chez l'athlète de haut niveau et hydratation.
+- **Pôle Espoir Judo** : interventions et accompagnement.
+- **Olympique de Boxe Annecy** : nutritionniste du sport référent, prise en charge des sportifs et athlètes de haut niveau du club.
+- **Grand INSEP** : participation à des projets d'optimisation de la performance en France, notamment l'élaboration d'un livret posant les recommandations et la création d'un guide à destination des sportifs de haut niveau.
+- **Suivi d'athlètes olympiques.**
+
+En savoir plus : [nutrition du sport à Metz](/nutrition-du-sport/) et [StrongDiet](https://www.strongdiet-nutrition.com/).
+
+## Enseignement, interventions et références
+- **Depuis 2023** : enseignant vacataire au BUT diététique, IUT Nancy-Brabois (Université de Lorraine), notamment en nutrition clinique et oncologique. Dossier de vacataire 2026-2027 validé en septembre 2026.
+- **13 novembre 2024** : podcast [« Ep 1. Parlons dénutrition avec Valentin Diamantini »](https://podcast.ausha.co/a-table-contre-le-cancer/ep-1-parlons-denutrition-avec-valentin-diamantini), dans « À table contre le cancer ! » de l'association OncAdvice. Cet épisode aborde aussi la prise en charge nutritionnelle dans les cancers du sein et la gestion du comportement alimentaire.
+- **24 juin 2023** : colloque [MICI Tour Metz](https://www.afa.asso.fr/locations/mici-tour-maladie-de-crohn-rch-metz/) de l'Association François Aupetit (afa Crohn RCH France), à l'amphithéâtre de l'Hôpital Robert Schuman, intervention « Alimentation et MICI, une route vers le bien-être ».
+- **22 octobre 2021** : conférence sur l'alimentation lors de la quinzaine santé/sécurité à Saint-Avold, citée dans [Le Républicain Lorrain](https://www.republicain-lorrain.fr/economie/2021/10/22/saint-avold-l-entreprise-ursa-conclut-sa-premiere-quinzaine-sante-securite).
+- **25 juin 2026** : [post LinkedIn de thyssenkrupp Presta France](https://www.linkedin.com/posts/thyssenkruppprestafrance-qvct-bienaeatreautravail-share-7475188573839937537-qPZJ/) sur une réunion d'échanges animée le 4 juin autour du lien entre nutrition, activité physique et bien-être, dans le cadre de sa démarche de qualité de vie au travail.
+- **7 novembre 2026** : colloque anti-dopage à la médiathèque d'Amnéville, conseils et stratégie nutritionnelle de récupération.
+- Engagement bénévole au sein de l'association OncAdvice (podcasts sur la dénutrition et conseils pratiques).
+- Animation d'ateliers cuisine pour l'association c'cité (Fédération des Aveugles Grand Est), auprès de personnes aveugles et malvoyantes ([post LinkedIn de c'cité](https://fr.linkedin.com/posts/ccite_ecl-metz-handicap-activity-7158700511083298816-XSBo), atelier du 12 janvier 2024 à l'Espace Culture et Loisirs de Metz).
+
+## Questions fréquentes
+<details>
+<summary>Qui est Valentin Diamantini ?</summary>
+<p>Valentin Diamantini est diététicien-nutritionniste à Metz (RPPS 10007715815). Diplômé de l'IUT Nancy-Brabois et titulaire d'un diplôme interuniversitaire de nutrition clinique et métabolisme de l'Université Paris-Descartes, il a exercé en milieu hospitalier de 2018 à 2023 avant d'ouvrir son cabinet libéral à Metz en 2021. Il assure des consultations pour la Ligue contre le cancer, comité de Moselle, depuis 2021, et il est l'un des diététiciens-nutritionnistes référents du CREPS de Lorraine.</p>
+</details>
+<details>
+<summary>Valentin Diamantini accompagne-t-il l'obésité et les TMO à Metz ?</summary>
+<p>Oui. À son cabinet de Metz, il accompagne le surpoids et l'obésité, y compris sous traitement médicamenteux de l'obésité (TMO), en équipe pluridisciplinaire. Il fait partie des premiers diététiciens en libéral à travailler dans le relais ville-hôpital sur la prise en charge du surpoids, de l'obésité et des TMO, dès leur sortie. À l'hôpital Robert Schuman, il a animé des ateliers collectifs et assuré des consultations post-opératoires en chirurgie bariatrique.</p>
+</details>
+<details>
+<summary>Valentin Diamantini prend-il en charge les troubles digestifs et les MICI ?</summary>
+<p>Oui. Il accompagne le syndrome de l'intestin irritable, la colopathie fonctionnelle, le reflux, les MICI (maladie de Crohn, rectocolite hémorragique) et la maladie cœliaque. À l'hôpital Robert Schuman, il a élaboré des recommandations et protocoles nutritionnels en gastro-entérologie, notamment pour la maladie de Crohn, la RCH et les pancréatites. Il a aussi suivi une formation MICI auprès de l'Association François Aupetit.</p>
+</details>
+<details>
+<summary>Quelle est la différence entre Diamantini Nutrition et StrongDiet ?</summary>
+<p>Diamantini Nutrition est l'activité de diététique de Valentin Diamantini à Metz : perte de poids, troubles digestifs, troubles du comportement alimentaire, maladies chroniques et santé au travail. StrongDiet est sa marque dédiée à la nutrition du sport, pour les sportifs et les athlètes de haut niveau.</p>
+</details>
+
+## Les accompagnements proposés au cabinet
+- [Perte de poids à Metz](/perte-de-poids/)
+- [Troubles digestifs et SII à Metz](/troubles-digestifs/)
+- [Équilibre alimentaire à Metz](/equilibre-alimentaire/)
+- [Nutrition du sport à Metz](/nutrition-du-sport/)
+- [Maladies chroniques et aiguës à Metz](/maladies-chroniques-et-aigues/)
+- [Troubles du comportement alimentaire à Metz](/approche-dietetique-et-tca/)
+- [Santé au travail à Metz](/sante-au-travail/)
+- Nutrition du sport de haut niveau : [StrongDiet](https://www.strongdiet-nutrition.com/)
+
+## Prendre rendez-vous
+Cabinet : 5 rue Xavier Roussel, 57050 Metz. Téléphone : 07 82 59 31 10.
+[Prendre rendez-vous sur Doctolib](https://www.doctolib.fr/dieteticien/metz/valentin-diamantini)
+
+## 3. Maillage interne
+- Ajoute un lien « Valentin Diamantini » vers `/valentin-diamantini/` dans le menu principal et dans le pied de page (colonne « Le site »), sur toutes les pages.
+- Sur la page CV, garde les liens vers chacune des 7 pages services, avec slash final : `/perte-de-poids/`, `/troubles-digestifs/`, `/equilibre-alimentaire/`, `/nutrition-du-sport/`, `/maladies-chroniques-et-aigues/`, `/approche-dietetique-et-tca/`, `/sante-au-travail/`, et le lien externe vers `https://www.strongdiet-nutrition.com/`.
+- Liens retour discrets vers `/valentin-diamantini/` :
+  - accueil `/` : dans la section « Mon histoire, ma passion pour la nutrition. » (`/#parcours`), ajoute une ligne « Découvrir mon parcours et mes diplômes » sans réécrire le texte existant ;
+  - `/perte-de-poids/`, `/nutrition-du-sport/` et `/maladies-chroniques-et-aigues/` : une ligne discrète en bas de page, avant le bouton de prise de rendez-vous : « À propos de Valentin Diamantini : parcours et diplômes ».
+- N'ajoute pas de lien visible vers `https://www.strongdiet-nutrition.com/a-propos/` tant que je ne te le demande pas : cette page sera publiée juste après `diamantini-nutrition.fr/valentin-diamantini/`.
+
+## 4. JSON-LD de la page /valentin-diamantini/
+Ajoute ce bloc `<script type="application/ld+json">` dans la nouvelle page uniquement. Ne modifie pas le JSON-LD des autres pages.
+
+```json
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://diamantini-nutrition.fr/valentin-diamantini/#profilepage",
+      "url": "https://diamantini-nutrition.fr/valentin-diamantini/",
+      "name": "Valentin Diamantini, diététicien-nutritionniste à Metz : parcours et diplômes",
+      "description": "Parcours, diplômes et expertises de Valentin Diamantini, diététicien à Metz : hôpital Robert Schuman, obésité/TMO, MICI, oncologie et nutrition du sport.",
+      "inLanguage": "fr-FR",
+      "dateModified": "2026-12-28",
+      "isPartOf": {
+        "@id": "https://diamantini-nutrition.fr/#website"
+      },
+      "about": {
+        "@id": "https://diamantini-nutrition.fr/#valentin"
+      },
+      "mainEntity": {
+        "@id": "https://diamantini-nutrition.fr/#valentin"
+      },
+      "breadcrumb": {
+        "@id": "https://diamantini-nutrition.fr/valentin-diamantini/#breadcrumb"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://diamantini-nutrition.fr/#valentin",
+      "name": "Valentin Diamantini",
+      "givenName": "Valentin",
+      "familyName": "Diamantini",
+      "jobTitle": "Diététicien-nutritionniste",
+      "url": "https://diamantini-nutrition.fr/valentin-diamantini/",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "RPPS",
+        "value": "10007715815"
+      },
+      "worksFor": {
+        "@id": "https://diamantini-nutrition.fr/#cabinet"
+      },
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "CREPS de Lorraine",
+          "alternateName": "CREPS de Nancy",
+          "url": "https://www.creps-nancy.fr/creps.equipe"
+        },
+        {
+          "@type": "Organization",
+          "name": "Ligue contre le cancer, comité de Moselle"
+        },
+        {
+          "@type": "Organization",
+          "name": "Pôle France Aviron"
+        }
+      ],
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "IUT Nancy-Brabois, Université de Lorraine"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Université Paris-Descartes"
+        }
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "DUT Génie biologique, option Diététique",
+          "credentialCategory": "Diplôme d'État",
+          "dateCreated": "2018",
+          "recognizedBy": {
+            "@type": "CollegeOrUniversity",
+            "name": "IUT Nancy-Brabois, Université de Lorraine"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Diplôme interuniversitaire Nutrition clinique et métabolisme",
+          "credentialCategory": "Diplôme interuniversitaire",
+          "dateCreated": "2020",
+          "recognizedBy": {
+            "@type": "CollegeOrUniversity",
+            "name": "Université Paris-Descartes"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Éducation thérapeutique du patient (ETP), 40 heures, niveau 1",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "GRIEPS"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Formation MICI",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Association François Aupetit"
+          }
+        }
+      ],
+      "knowsAbout": [
+        "Diététique",
+        "Nutrition clinique",
+        "Nutrition clinique et métabolisme",
+        "Perte de poids",
+        "Surpoids",
+        "Obésité",
+        "Traitement médicamenteux de l'obésité (TMO)",
+        "Chirurgie bariatrique",
+        "Diététique comportementale",
+        "Troubles du comportement alimentaire (TCA)",
+        "Alimentation émotionnelle",
+        "Troubles digestifs",
+        "Syndrome de l'intestin irritable (SII)",
+        "Maladies inflammatoires chroniques de l'intestin (MICI)",
+        "Maladie de Crohn",
+        "Rectocolite hémorragique",
+        "Maladie cœliaque",
+        "Reflux gastro-œsophagien",
+        "Chirurgie digestive",
+        "Nutrition périopératoire",
+        "Oncologie",
+        "Nutrition et cancer",
+        "Dénutrition",
+        "Diabète",
+        "Maladies chroniques",
+        "Allergies et intolérances alimentaires",
+        "Accompagnement nutritionnel des enfants et adolescents",
+        "TDAH (trouble déficit de l'attention avec ou sans hyperactivité)",
+        "TSA (trouble du spectre de l'autisme)",
+        "Éducation thérapeutique du patient",
+        "Équilibre alimentaire",
+        "Santé au travail",
+        "Nutrition du sport",
+        "Nutrition du sportif de haut niveau",
+        "Hydratation du sportif",
+        "Compléments alimentaires chez le sportif"
+      ],
+      "subjectOf": [
+        {
+          "@type": "WebPage",
+          "name": "MICI Tour \" Maladie de Crohn & RCH \" Metz",
+          "url": "https://www.afa.asso.fr/locations/mici-tour-maladie-de-crohn-rch-metz/",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Association François Aupetit (afa Crohn RCH France)"
+          }
+        },
+        {
+          "@type": "PodcastEpisode",
+          "name": "Ep 1. Parlons dénutrition avec Valentin Diamantini",
+          "url": "https://podcast.ausha.co/a-table-contre-le-cancer/ep-1-parlons-denutrition-avec-valentin-diamantini",
+          "datePublished": "2024-11-13",
+          "partOfSeries": {
+            "@type": "PodcastSeries",
+            "name": "À table contre le cancer !"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "OncAdvice"
+          }
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "Saint-Avold : l'entreprise Ursa conclut sa première \"Quinzaine santé/sécurité\"",
+          "url": "https://www.republicain-lorrain.fr/economie/2021/10/22/saint-avold-l-entreprise-ursa-conclut-sa-premiere-quinzaine-sante-securite",
+          "datePublished": "2021-10-22",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Le Républicain Lorrain"
+          }
+        }
+      ],
+      "sameAs": [
+        "https://www.strongdiet-nutrition.com/",
+        "https://www.doctolib.fr/dieteticien/metz/valentin-diamantini",
+        "https://www.madietenligne.fr/annuaire/valentin-diamantini",
+        "https://www.linkedin.com/in/valentin-diamantini/",
+        "https://www.instagram.com/strongdiet_nutrition/"
+      ]
+    },
+    {
+      "@type": "MedicalBusiness",
+      "@id": "https://diamantini-nutrition.fr/#cabinet",
+      "name": "Diamantini Nutrition",
+      "url": "https://diamantini-nutrition.fr/",
+      "founder": {
+        "@id": "https://diamantini-nutrition.fr/#valentin"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://diamantini-nutrition.fr/valentin-diamantini/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://diamantini-nutrition.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Valentin Diamantini",
+          "item": "https://diamantini-nutrition.fr/valentin-diamantini/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://diamantini-nutrition.fr/valentin-diamantini/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qui est Valentin Diamantini ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Valentin Diamantini est diététicien-nutritionniste à Metz (RPPS 10007715815). Diplômé de l'IUT Nancy-Brabois et titulaire d'un diplôme interuniversitaire de nutrition clinique et métabolisme de l'Université Paris-Descartes, il a exercé en milieu hospitalier de 2018 à 2023 avant d'ouvrir son cabinet libéral à Metz en 2021. Il assure des consultations pour la Ligue contre le cancer, comité de Moselle, depuis 2021, et il est l'un des diététiciens-nutritionnistes référents du CREPS de Lorraine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Valentin Diamantini accompagne-t-il l'obésité et les TMO à Metz ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. À son cabinet de Metz, il accompagne le surpoids et l'obésité, y compris sous traitement médicamenteux de l'obésité (TMO), en équipe pluridisciplinaire. Il fait partie des premiers diététiciens en libéral à travailler dans le relais ville-hôpital sur la prise en charge du surpoids, de l'obésité et des TMO, dès leur sortie. À l'hôpital Robert Schuman, il a animé des ateliers collectifs et assuré des consultations post-opératoires en chirurgie bariatrique."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Valentin Diamantini prend-il en charge les troubles digestifs et les MICI ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Il accompagne le syndrome de l'intestin irritable, la colopathie fonctionnelle, le reflux, les MICI (maladie de Crohn, rectocolite hémorragique) et la maladie cœliaque. À l'hôpital Robert Schuman, il a élaboré des recommandations et protocoles nutritionnels en gastro-entérologie, notamment pour la maladie de Crohn, la RCH et les pancréatites. Il a aussi suivi une formation MICI auprès de l'Association François Aupetit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle est la différence entre Diamantini Nutrition et StrongDiet ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Diamantini Nutrition est l'activité de diététique de Valentin Diamantini à Metz : perte de poids, troubles digestifs, troubles du comportement alimentaire, maladies chroniques et santé au travail. StrongDiet est sa marque dédiée à la nutrition du sport, pour les sportifs et les athlètes de haut niveau."
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+Règles du JSON-LD :
+- `Person` ne contient que des profils de la personne dans `sameAs`. N'y mets ni Google Maps ni PagesJaunes : ces fiches restent uniquement sur le `MedicalBusiness` `https://diamantini-nutrition.fr/#cabinet` de l'accueil.
+- Liaison miroir avec la page sport : n'ajoute `"https://www.strongdiet-nutrition.com/a-propos/"` dans le `sameAs` de `Person` qu'une fois cette page en ligne en HTTP 200, après la mise en ligne de `diamantini-nutrition.fr/valentin-diamantini/`. En attendant, `"https://www.strongdiet-nutrition.com/"` assure le lien avec StrongDiet.
+- Le bloc `FAQPage` reprend mot pour mot les 4 questions et réponses de la mini-FAQ visible. Si je modifie une réponse visible, mets à jour le JSON-LD à l'identique.
+- `dateModified` de `ProfilePage` : remplace `2026-12-28` par la date du jour de publication si elle est différente.
+- Le nœud `MedicalBusiness` ci-dessus ne fait que référencer le cabinet existant par son `@id`. Ne change pas ses autres propriétés.
+- Si l'accueil ne déclare pas encore `@id: "https://diamantini-nutrition.fr/#website"` sur son nœud `WebSite`, ajoute seulement cet `@id` à ce nœud, sans rien changer d'autre. Sinon, retire la ligne `isPartOf`.
+- Zéro `AggregateRating`, zéro `Review`, zéro `@type: "Dietitian"`.
+
+## 5. llms.txt et sitemap.xml
+- Dans `/llms.txt`, ajoute dans « Pages principales » la ligne :
+  `- [Valentin Diamantini : parcours et diplômes](https://diamantini-nutrition.fr/valentin-diamantini/) : parcours professionnel, diplômes, expertises cliniques et nutrition du sport de Valentin Diamantini, diététicien-nutritionniste à Metz.`
+  Si `/llms.txt` n'existe pas encore, crée-le avec le contenu déjà prévu pour le site, puis ajoute cette ligne. Ne modifie pas les autres lignes.
+- Dans `/sitemap.xml`, ajoute :
+  `<url><loc>https://diamantini-nutrition.fr/valentin-diamantini/</loc><lastmod>2026-12-28</lastmod></url>`
+  Remplace `2026-12-28` par la date du jour de publication si elle est différente.
+
+## 6. Vérifications avant de me montrer le résultat
+- `https://diamantini-nutrition.fr/valentin-diamantini/` est générée, avec la canonique, le `<title>`, la méta-description, la mini-FAQ et le JSON-LD ci-dessus, et le JSON est valide.
+- Aucun `<title>` ni H1 des pages existantes n'a changé.
+- Aucun lien interne sans slash final.
+- `/llms.txt` et `/sitemap.xml` contiennent la nouvelle URL.
+- `VITE_GROK_EXTENSIONS: "0"` est toujours présent dans `.github/workflows/deploy.yml`.
+- Recherche dans tout le site modifié : aucune nouvelle occurrence de la marque de l'offre santé au travail, d'Essey-lès-Nancy, d'Augny ou de « rééquilibrage alimentaire », et aucune mention du DUT.
+
+N'exporte pas sur GitHub sans mon accord.

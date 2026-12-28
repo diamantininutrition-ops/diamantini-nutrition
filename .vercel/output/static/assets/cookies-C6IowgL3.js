@@ -1,1 +1,0 @@
-import{t as e}from"./legal-page-BERcdHBG.js";var t=e;export{t as component};

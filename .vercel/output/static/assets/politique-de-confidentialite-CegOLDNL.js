@@ -1,0 +1,1 @@
+import{r as e}from"./legal-page-ODmUWArx.js";var t=e;export{t as component};

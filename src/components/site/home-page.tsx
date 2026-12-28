@@ -176,6 +176,14 @@ function Story() {
           patient. En intégrant la dimension non-restrictive, j’œuvre à créer un récit nutritionnel qui
           respecte et valorise les individualités de chacun.
         </p>
+        <p className="pt-3">
+          <a
+            href="/valentin-diamantini/"
+            className="focus-ring inline-flex min-h-14 items-center justify-center rounded-full bg-[#f3e34b] px-8 py-4 text-lg font-bold text-ink sm:text-xl"
+          >
+            Découvrir mon parcours et mes diplômes
+          </a>
+        </p>
       </div>
       <Reviews />
       <div className="relative mt-8 bg-olive-lift">

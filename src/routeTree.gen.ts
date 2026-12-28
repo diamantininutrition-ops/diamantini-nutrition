@@ -17,6 +17,7 @@ import { Route as MentionslegalesRouteImport } from './routes/mentionslegales'
 import { Route as PolitiqueDeConfidentialiteRouteImport } from './routes/politique-de-confidentialite'
 import { Route as PolitiquedeconfidentialiteRouteImport } from './routes/politiquedeconfidentialite'
 import { Route as SanteAuTravailRouteImport } from './routes/sante-au-travail'
+import { Route as ValentinDiamantiniRouteImport } from './routes/valentin-diamantini'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -60,6 +61,11 @@ const SanteAuTravailRoute = SanteAuTravailRouteImport.update({
   path: '/sante-au-travail',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ValentinDiamantiniRoute = ValentinDiamantiniRouteImport.update({
+  id: '/valentin-diamantini',
+  path: '/valentin-diamantini',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -70,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
   '/politiquedeconfidentialite': typeof PolitiquedeconfidentialiteRoute
   '/sante-au-travail': typeof SanteAuTravailRoute
+  '/valentin-diamantini': typeof ValentinDiamantiniRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -80,6 +87,7 @@ export interface FileRoutesByTo {
   '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
   '/politiquedeconfidentialite': typeof PolitiquedeconfidentialiteRoute
   '/sante-au-travail': typeof SanteAuTravailRoute
+  '/valentin-diamantini': typeof ValentinDiamantiniRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -91,6 +99,7 @@ export interface FileRoutesById {
   '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
   '/politiquedeconfidentialite': typeof PolitiquedeconfidentialiteRoute
   '/sante-au-travail': typeof SanteAuTravailRoute
+  '/valentin-diamantini': typeof ValentinDiamantiniRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -103,6 +112,7 @@ export interface FileRouteTypes {
     | '/politique-de-confidentialite'
     | '/politiquedeconfidentialite'
     | '/sante-au-travail'
+    | '/valentin-diamantini'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -113,6 +123,7 @@ export interface FileRouteTypes {
     | '/politique-de-confidentialite'
     | '/politiquedeconfidentialite'
     | '/sante-au-travail'
+    | '/valentin-diamantini'
   id:
     | '__root__'
     | '/'
@@ -123,6 +134,7 @@ export interface FileRouteTypes {
     | '/politique-de-confidentialite'
     | '/politiquedeconfidentialite'
     | '/sante-au-travail'
+    | '/valentin-diamantini'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -134,6 +146,7 @@ export interface RootRouteChildren {
   PolitiqueDeConfidentialiteRoute: typeof PolitiqueDeConfidentialiteRoute
   PolitiquedeconfidentialiteRoute: typeof PolitiquedeconfidentialiteRoute
   SanteAuTravailRoute: typeof SanteAuTravailRoute
+  ValentinDiamantiniRoute: typeof ValentinDiamantiniRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -194,6 +207,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SanteAuTravailRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/valentin-diamantini': {
+      id: '/valentin-diamantini'
+      path: '/valentin-diamantini'
+      fullPath: '/valentin-diamantini'
+      preLoaderRoute: typeof ValentinDiamantiniRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -206,6 +226,7 @@ const rootRouteChildren: RootRouteChildren = {
   PolitiqueDeConfidentialiteRoute: PolitiqueDeConfidentialiteRoute,
   PolitiquedeconfidentialiteRoute: PolitiquedeconfidentialiteRoute,
   SanteAuTravailRoute: SanteAuTravailRoute,
+  ValentinDiamantiniRoute: ValentinDiamantiniRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

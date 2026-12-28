@@ -6,6 +6,7 @@ const FOOTER_RDV = "https://www.doctolib.fr/dieteticien/metz/valentin-diamantini
 const siteLinks = [
   { href: "/", label: "Accueil" },
   ...nav.filter((item) => item.href !== "/#contact"),
+  { href: "/valentin-diamantini/", label: "Valentin Diamantini" },
   { href: "/#avis", label: "Avis" },
   { href: "/#contact", label: "Contact" },
   ...specialties.map((item) => ({ href: `/${item.page}/`, label: item.title })),

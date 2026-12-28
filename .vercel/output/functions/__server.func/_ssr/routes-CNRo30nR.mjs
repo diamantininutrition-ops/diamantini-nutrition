@@ -1,8 +1,8 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { J as require_react, q as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { a as Minus, i as Plus, l as ChevronRight, u as ChevronLeft } from "../_libs/lucide-react.mjs";
-import { a as faqs, i as SiteHeader, n as STRONGDIET, o as reviews, r as SiteFooter, s as specialties, t as RDV } from "./site-header-BBMIRo-J.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-8xV7DSZD.js
+import { a as faqs, i as SiteHeader, n as STRONGDIET, o as reviews, r as SiteFooter, s as specialties, t as RDV } from "./site-header-C7sLDTs2.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-CNRo30nR.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var offers = [
@@ -188,17 +188,28 @@ function Story() {
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "mx-auto mt-8 max-w-6xl space-y-5 px-5 pb-12 text-left text-base leading-7 sm:px-6 lg:mt-10 lg:pb-16 lg:text-[17px] lg:leading-8",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
-					"Mon parcours a débuté sur les bancs de l’université de Nancy-Brabois, où j’ai obtenu mon",
-					" ",
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "diplôme reconnu de diététicien-nutritionniste" }),
-					". C’était le premier pas vers ma vocation. ",
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "La nutrition" }),
-					" n’était pas seulement une discipline à étudier, c’était un appel, une passion qui m’a guidé tout au long de ma formation. J’ai continué à me perfectionner, enrichissant mes connaissances par des formations, notamment un DIU européen de",
-					" ",
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "nutrition clinique et métabolisme" }),
-					" à Paris. Pour autant, ce n’est qu’en débutant mes années d’hôpital que ma formation a pris vie. Chaque patient était une fenêtre ouverte sur le réel impact de la diététique sur la santé. L’exigence et la complexité professionnelle de ces années d’hôpital ont façonné le soin diététique que je propose aujourd’hui."
-				] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "Imaginez une scène où la précision scientifique rencontre la compréhension et la bienveillance humaine : c’est là l’essence de mon approche. À chaque rencontre, une nouvelle histoire où je mets en scène une diététique personnalisée, adaptée à la toile de fond unique de la vie de chaque patient. En intégrant la dimension non-restrictive, j’œuvre à créer un récit nutritionnel qui respecte et valorise les individualités de chacun." })]
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
+						"Mon parcours a débuté sur les bancs de l’université de Nancy-Brabois, où j’ai obtenu mon",
+						" ",
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "diplôme reconnu de diététicien-nutritionniste" }),
+						". C’était le premier pas vers ma vocation. ",
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "La nutrition" }),
+						" n’était pas seulement une discipline à étudier, c’était un appel, une passion qui m’a guidé tout au long de ma formation. J’ai continué à me perfectionner, enrichissant mes connaissances par des formations, notamment un DIU européen de",
+						" ",
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "nutrition clinique et métabolisme" }),
+						" à Paris. Pour autant, ce n’est qu’en débutant mes années d’hôpital que ma formation a pris vie. Chaque patient était une fenêtre ouverte sur le réel impact de la diététique sur la santé. L’exigence et la complexité professionnelle de ces années d’hôpital ont façonné le soin diététique que je propose aujourd’hui."
+					] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "Imaginez une scène où la précision scientifique rencontre la compréhension et la bienveillance humaine : c’est là l’essence de mon approche. À chaque rencontre, une nouvelle histoire où je mets en scène une diététique personnalisée, adaptée à la toile de fond unique de la vie de chaque patient. En intégrant la dimension non-restrictive, j’œuvre à créer un récit nutritionnel qui respecte et valorise les individualités de chacun." }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "pt-3",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+							href: "/valentin-diamantini/",
+							className: "focus-ring inline-flex min-h-14 items-center justify-center rounded-full bg-[#f3e34b] px-8 py-4 text-lg font-bold text-ink sm:text-xl",
+							children: "Découvrir mon parcours et mes diplômes"
+						})
+					})
+				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Reviews, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
