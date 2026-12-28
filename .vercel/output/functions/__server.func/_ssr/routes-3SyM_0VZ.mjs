@@ -1,8 +1,8 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { J as require_react, q as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { a as Minus, i as Plus, l as ChevronRight, u as ChevronLeft } from "../_libs/lucide-react.mjs";
-import { a as faqs, i as SiteHeader, n as STRONGDIET, o as reviews, r as SiteFooter, s as specialties, t as RDV } from "./site-header-C7sLDTs2.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-CNRo30nR.js
+import { a as faqs, i as SiteHeader, n as STRONGDIET, o as reviews, r as SiteFooter, s as specialties, t as RDV } from "./site-header-BOz3f84E.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-3SyM_0VZ.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var offers = [

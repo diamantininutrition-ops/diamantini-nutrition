@@ -1,7 +1,7 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { J as require_react, q as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { o as Menu, t as X } from "../_libs/lucide-react.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/site-header-C7sLDTs2.js
+//#region node_modules/.nitro/vite/services/ssr/assets/site-header-BOz3f84E.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var RDV = "https://www.doctolib.fr/dieteticien/metz/valentin-diamantini/booking/specialities";
@@ -20,10 +20,6 @@ var nav = [
 	{
 		href: "/#parcours",
 		label: "Parcours"
-	},
-	{
-		href: "/valentin-diamantini/",
-		label: "Valentin Diamantini"
 	},
 	{
 		href: "/#methode",
@@ -320,6 +316,10 @@ var siteLinks = [
 		label: "Accueil"
 	},
 	...nav.filter((item) => item.href !== "/#contact"),
+	{
+		href: "/valentin-diamantini/",
+		label: "Valentin Diamantini"
+	},
 	{
 		href: "/#avis",
 		label: "Avis"

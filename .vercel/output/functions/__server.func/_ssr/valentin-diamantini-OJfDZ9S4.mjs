@@ -1,6 +1,6 @@
 import { q as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-import { i as SiteHeader, r as SiteFooter } from "./site-header-C7sLDTs2.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/valentin-diamantini-LQr2pYP_.js
+import { i as SiteHeader, r as SiteFooter } from "./site-header-BOz3f84E.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/valentin-diamantini-OJfDZ9S4.js
 var import_jsx_runtime = require_jsx_runtime();
 var DOCTOLIB = "https://www.doctolib.fr/dieteticien/metz/valentin-diamantini";
 var STRONGDIET = "https://www.strongdiet-nutrition.com/";

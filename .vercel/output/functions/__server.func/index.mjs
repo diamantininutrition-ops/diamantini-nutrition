@@ -347,11 +347,7 @@ function stripGrokExtensionsScript(html) {
 function stripShareMetaTags(html) {
 	return String(html).replace(/<meta\b[^>]*>/gi, (tag) => {
 		const attrs = [...tag.matchAll(/\b(?:property|name)\s*=\s*["']([^"']+)["']/gi)];
-		for (const match of attrs) {
-			const key = String(match[1]).toLowerCase();
-			if (key === "og:type") return tag;
-			if (SHARE_META_KEYS.has(key)) return "";
-		}
+		for (const match of attrs) if (SHARE_META_KEYS.has(String(match[1]).toLowerCase())) return "";
 		return tag;
 	});
 }

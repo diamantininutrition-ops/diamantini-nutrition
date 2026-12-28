@@ -1,0 +1,1 @@
+import{r as e}from"./legal-page-DGh2aFQb.js";var t=e;export{t as component};

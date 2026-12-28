@@ -1,9 +1,9 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { J as require_react, K as notFound, U as redirect, _ as createFileRoute, d as Scripts, f as HeadContent, g as lazyRouteComponent, h as Outlet, m as createRouter, q as require_jsx_runtime, v as createRootRoute, y as useRouter } from "../_libs/@tanstack/react-router+[...].mjs";
 import { a as Minus, i as Plus, n as TriangleAlert } from "../_libs/lucide-react.mjs";
-import { a as faqs, i as SiteHeader, n as STRONGDIET, r as SiteFooter, t as RDV } from "./site-header-C7sLDTs2.mjs";
+import { a as faqs, i as SiteHeader, n as STRONGDIET, r as SiteFooter, t as RDV } from "./site-header-BOz3f84E.mjs";
 import { a as union, i as string, n as number, r as object, t as literal } from "../_libs/zod.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-BDj8tiPp.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-BRr8vcw9.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -418,7 +418,7 @@ var Route$9 = createRootRoute({
 		] })]
 	})
 });
-var $$splitComponentImporter$6 = () => import("./routes-CNRo30nR.mjs");
+var $$splitComponentImporter$6 = () => import("./routes-3SyM_0VZ.mjs");
 var TITLE$5 = "Diététicien nutritionniste à Metz | Diamantini Nutrition";
 var DESCRIPTION$5 = "Valentin Diamantini, diététicien nutritionniste à Metz : perte de poids, troubles digestifs, TCA. Consultation 60 €, au cabinet ou en téléconsultation.";
 var URL$6 = "https://diamantini-nutrition.fr/";
@@ -1128,7 +1128,7 @@ function ServicePage({ page }) {
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SiteFooter, {})
 	] });
 }
-var $$splitComponentImporter$5 = () => import("../_slug-CCBL1svZ.mjs");
+var $$splitComponentImporter$5 = () => import("../_slug-C2fU0iXL.mjs");
 function poidsFaq(blocks) {
 	const mainEntity = [];
 	let inFaq = false;
@@ -1251,7 +1251,7 @@ var Route$7 = createFileRoute("/$slug")({
 	},
 	component: lazyRouteComponent($$splitComponentImporter$5, "component")
 });
-var $$splitComponentImporter$4 = () => import("./cookies-kbV0sOzo.mjs");
+var $$splitComponentImporter$4 = () => import("./cookies-G1Vx70dN.mjs");
 var TITLE$4 = "Gestion des cookies | Valentin Diamantini";
 var DESCRIPTION$4 = "Gestion des cookies du site diamantini-nutrition.fr.";
 var URL$5 = "https://diamantini-nutrition.fr/cookies/";
@@ -1303,7 +1303,7 @@ var Route$6 = createFileRoute("/cookies")({
 	}),
 	component: lazyRouteComponent($$splitComponentImporter$4, "component")
 });
-var $$splitComponentImporter$3 = () => import("./mentions-legales-Cuyzq51_.mjs");
+var $$splitComponentImporter$3 = () => import("./mentions-legales-5W7izTZH.mjs");
 var TITLE$3 = "Mentions légales | Valentin Diamantini";
 var DESCRIPTION$3 = "Mentions légales du site diamantini-nutrition.fr.";
 var URL$4 = "https://diamantini-nutrition.fr/mentions-legales/";
@@ -1358,7 +1358,7 @@ var Route$5 = createFileRoute("/mentions-legales")({
 var Route$4 = createFileRoute("/mentionslegales")({ beforeLoad: () => {
 	throw redirect({ to: "/mentions-legales/" });
 } });
-var $$splitComponentImporter$2 = () => import("./politique-de-confidentialite-BQ0eMrcD.mjs");
+var $$splitComponentImporter$2 = () => import("./politique-de-confidentialite-DTNZhjII.mjs");
 var TITLE$2 = "Politique de confidentialité | Valentin Diamantini";
 var DESCRIPTION$2 = "Politique de confidentialité du site diamantini-nutrition.fr.";
 var URL$3 = "https://diamantini-nutrition.fr/politique-de-confidentialite/";
@@ -1413,7 +1413,7 @@ var Route$3 = createFileRoute("/politique-de-confidentialite")({
 var Route$2 = createFileRoute("/politiquedeconfidentialite")({ beforeLoad: () => {
 	throw redirect({ to: "/politique-de-confidentialite/" });
 } });
-var $$splitComponentImporter$1 = () => import("./sante-au-travail-hZCqM-Zd.mjs");
+var $$splitComponentImporter$1 = () => import("./sante-au-travail-CBwx3I17.mjs");
 var TITLE$1 = "Santé au travail à Metz | Diamantini Nutrition";
 var DESCRIPTION$1 = "Ateliers, formations et programme santé au travail pour les entreprises de Metz et du Grand Est, par Valentin Diamantini, diététicien nutritionniste.";
 var URL$2 = "https://diamantini-nutrition.fr/sante-au-travail/";
@@ -1495,7 +1495,7 @@ var Route$1 = createFileRoute("/sante-au-travail")({
 	}),
 	component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-var $$splitComponentImporter = () => import("./valentin-diamantini-LQr2pYP_.mjs");
+var $$splitComponentImporter = () => import("./valentin-diamantini-OJfDZ9S4.mjs");
 var TITLE = "Valentin Diamantini, diététicien-nutritionniste à Metz : parcours et diplômes";
 var DESCRIPTION = "Parcours, diplômes et expertises de Valentin Diamantini, diététicien à Metz : hôpital Robert Schuman, obésité/TMO, MICI, oncologie et nutrition du sport.";
 var URL$1 = "https://diamantini-nutrition.fr/valentin-diamantini/";
