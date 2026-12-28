@@ -5,7 +5,6 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { applyUniqueOg } from "./unique-og.mjs";
 
 export const DEFAULT_APP_NAME = "Grok App";
 export const OG_SERVICE_URL_DEFAULT = "https://og.grok.me";
@@ -483,11 +482,8 @@ export function injectGrokPwaHead(html, ctx = {}) {
     if (!next.includes('property="x:creator:id"')) missing.push(creatorTags[1]);
   }
 
-  if (missing.length > 0) next = insertBeforeHeadClose(next, missing.join(""));
-  // Pages with a canonical keep their own title, description and URL.
-  // The site-wide injector above would otherwise leave one shared og:title.
-  if (/rel=["']canonical["']/i.test(next)) next = applyUniqueOg(next);
-  return next;
+  if (missing.length === 0) return next;
+  return insertBeforeHeadClose(next, missing.join(""));
 }
 
 function findHeadClose(buf) {

@@ -2,28 +2,9 @@ import { i as __toESM } from "../_runtime.mjs";
 import { J as require_react, q as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { a as Minus, c as Cog, i as Plus, r as Star, s as Heart } from "../_libs/lucide-react.mjs";
 import { i as SiteHeader, r as SiteFooter } from "./site-header-BBMIRo-J.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/sante-au-travail-DqkT4as8.js
+//#region node_modules/.nitro/vite/services/ssr/assets/sante-au-travail-CzA4H9wd.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
-function NutriCorp({ className = "" }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-		className,
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-				className: "text-[#2f9e44]",
-				children: "Nutri"
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-				className: "text-ink",
-				children: "’"
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-				className: "text-[#e23d32]",
-				children: "Corp"
-			})
-		]
-	});
-}
 var results = [
 	{
 		icon: Cog,
@@ -106,9 +87,9 @@ function SanteAuTravailPage() {
 								className: "font-serif text-2xl italic",
 								children: "Santé au travail"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 								className: "mt-3 max-w-3xl text-4xl leading-[1.05] font-medium text-balance sm:text-5xl",
-								children: ["Améliorez la productivité et la santé au travail avec ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NutriCorp, {})]
+								children: "Interventions en santé au travail, Grand Est, depuis 2021"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "mt-6 max-w-xl text-lg leading-relaxed text-muted",
@@ -176,13 +157,13 @@ function SanteAuTravailPage() {
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "mx-auto max-w-4xl rounded-3xl bg-paper px-6 py-10 text-center sm:px-12",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 								className: "text-2xl font-medium text-balance sm:text-3xl",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(NutriCorp, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: ": votre partenaire bien-être en entreprise !" })]
+								children: "Santé au travail : votre partenaire bien-être en entreprise !"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "mx-auto mt-6 max-w-2xl leading-8 text-muted",
-								children: "Depuis plusieurs années, Nutricorp accompagne des entreprises comme la vôtre dans l’amélioration de la santé au travail et du bien-être de leurs employés. Avec une approche sur mesure, nous avons déjà transformé le bien-être de nombreuses entreprises."
+								children: "Depuis 2021, les interventions en santé au travail, dans le Grand Est, accompagnent des entreprises comme la vôtre dans l’amélioration de la santé au travail et du bien-être de leurs employés. Avec une approche sur mesure, nous avons déjà transformé le bien-être de nombreuses entreprises."
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "mt-8 text-2xl font-medium",
@@ -213,7 +194,7 @@ function SanteAuTravailPage() {
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "mt-2 text-5xl font-medium sm:text-6xl",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NutriCorp, {})
+										children: "Interventions en santé au travail"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 										className: "mt-4 text-lg italic",
@@ -323,7 +304,7 @@ function SanteAuTravailPage() {
 							className: "bg-[#c9a24a] px-5 pt-16 pb-10 text-center",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "mx-auto inline-flex rounded-full bg-paper px-8 py-3 text-4xl font-medium sm:text-5xl",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NutriCorp, {})
+								children: "Santé au travail"
 							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
@@ -365,8 +346,7 @@ function SanteAuTravailPage() {
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 										className: "leading-8 text-muted",
 										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(NutriCorp, {}),
-											" est un programme engagé qui se distingue des autres méthodes grâce à son",
+											"Ce programme de santé au travail est un programme engagé qui se distingue des autres méthodes grâce à son",
 											" ",
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
 												className: "text-ink",
@@ -381,8 +361,7 @@ function SanteAuTravailPage() {
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 										className: "order-2 leading-8 text-muted lg:order-1",
 										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(NutriCorp, {}),
-											" est fondé sur une ",
+											"Ce programme de santé au travail est fondé sur une ",
 											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
 												className: "text-ink",
 												children: "approche scientifique solide et validée"
@@ -447,7 +426,7 @@ function SanteAuTravailPage() {
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 								className: "text-lg font-medium sm:text-xl",
 								children: [
-									"Vous souhaitez en savoir plus sur le programme Nutri’Corp ?",
+									"Vous souhaitez en savoir plus sur les interventions en santé au travail ?",
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
 									"Vous pouvez nous contacter dès maintenant !"
 								]
@@ -472,9 +451,9 @@ function SanteAuTravailPage() {
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "bg-paper px-5 pt-6 pb-16 text-center",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 								className: "text-4xl font-medium sm:text-6xl",
-								children: ["Découvrez ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NutriCorp, {})]
+								children: "Découvrez les interventions en santé au travail"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "mt-3 text-xl text-muted sm:text-2xl",
 								children: "Une perspective nouvelle pour la santé au travail"

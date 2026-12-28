@@ -47,12 +47,10 @@ const cabinet = {
   sameAs: [
     "https://www.google.com/maps?cid=3171788461368867703",
     "https://www.pagesjaunes.fr/pros/60804095",
-    "https://www.doctolib.fr/dieteticien/metz/valentin-diamantini",
-    "https://www.madietenligne.fr/annuaire/valentin-diamantini",
-    "https://www.strongdiet-nutrition.com/",
   ],
   founder: {
     "@type": "Person",
+    "@id": "https://diamantini-nutrition.fr/#valentin",
     name: "Valentin Diamantini",
     jobTitle: "Diététicien-nutritionniste",
     identifier: {
@@ -63,7 +61,6 @@ const cabinet = {
     sameAs: [
       "https://www.doctolib.fr/dieteticien/metz/valentin-diamantini",
       "https://www.madietenligne.fr/annuaire/valentin-diamantini",
-      "https://www.strongdiet-nutrition.com/",
     ],
   },
   openingHoursSpecification: [
@@ -79,6 +76,7 @@ const cabinet = {
 const website = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": "https://diamantini-nutrition.fr/#website",
   name: "Diamantini Nutrition",
   url: URL,
   publisher: { "@id": "https://diamantini-nutrition.fr/#cabinet" },

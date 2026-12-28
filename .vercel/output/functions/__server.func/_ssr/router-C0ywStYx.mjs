@@ -3,7 +3,7 @@ import { J as require_react, K as notFound, U as redirect, _ as createFileRoute,
 import { a as Minus, i as Plus, n as TriangleAlert } from "../_libs/lucide-react.mjs";
 import { a as faqs, i as SiteHeader, n as STRONGDIET, r as SiteFooter, t as RDV } from "./site-header-BBMIRo-J.mjs";
 import { a as union, i as string, n as number, r as object, t as literal } from "../_libs/zod.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-DZrD0pLO.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-C0ywStYx.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -341,7 +341,7 @@ function PreviewHostBridge() {
 	}, [router]);
 	return null;
 }
-var styles_default = "/assets/styles-Y4K4cREX.css";
+var styles_default = "/assets/styles-Si9wA39T.css";
 var TITLE$5 = "Diététicien nutritionniste à Metz | Diamantini Nutrition";
 var DESCRIPTION$5 = "Valentin Diamantini, diététicien nutritionniste à Metz : perte de poids, troubles digestifs, TCA. Consultation 60 €, au cabinet ou en téléconsultation.";
 var Route$8 = createRootRoute({
@@ -459,15 +459,10 @@ var cabinet = {
 		"Moselle",
 		"Grand Est"
 	],
-	sameAs: [
-		"https://www.google.com/maps?cid=3171788461368867703",
-		"https://www.pagesjaunes.fr/pros/60804095",
-		"https://www.doctolib.fr/dieteticien/metz/valentin-diamantini",
-		"https://www.madietenligne.fr/annuaire/valentin-diamantini",
-		"https://www.strongdiet-nutrition.com/"
-	],
+	sameAs: ["https://www.google.com/maps?cid=3171788461368867703", "https://www.pagesjaunes.fr/pros/60804095"],
 	founder: {
 		"@type": "Person",
+		"@id": "https://diamantini-nutrition.fr/#valentin",
 		name: "Valentin Diamantini",
 		jobTitle: "Diététicien-nutritionniste",
 		identifier: {
@@ -475,11 +470,7 @@ var cabinet = {
 			propertyID: "RPPS",
 			value: "10007715815"
 		},
-		sameAs: [
-			"https://www.doctolib.fr/dieteticien/metz/valentin-diamantini",
-			"https://www.madietenligne.fr/annuaire/valentin-diamantini",
-			"https://www.strongdiet-nutrition.com/"
-		]
+		sameAs: ["https://www.doctolib.fr/dieteticien/metz/valentin-diamantini", "https://www.madietenligne.fr/annuaire/valentin-diamantini"]
 	},
 	openingHoursSpecification: [{
 		"@type": "OpeningHoursSpecification",
@@ -495,6 +486,7 @@ var cabinet = {
 var website = {
 	"@context": "https://schema.org",
 	"@type": "WebSite",
+	"@id": "https://diamantini-nutrition.fr/#website",
 	name: "Diamantini Nutrition",
 	url: URL$5,
 	publisher: { "@id": "https://diamantini-nutrition.fr/#cabinet" }
@@ -1124,7 +1116,7 @@ function ServicePage({ page }) {
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SiteFooter, {})
 	] });
 }
-var $$splitComponentImporter$4 = () => import("../_slug-6SGlxAmH.mjs");
+var $$splitComponentImporter$4 = () => import("../_slug-C6bqJHAI.mjs");
 function poidsFaq(blocks) {
 	const mainEntity = [];
 	let inFaq = false;
@@ -1409,7 +1401,7 @@ var Route$2 = createFileRoute("/politique-de-confidentialite")({
 var Route$1 = createFileRoute("/politiquedeconfidentialite")({ beforeLoad: () => {
 	throw redirect({ to: "/politique-de-confidentialite/" });
 } });
-var $$splitComponentImporter = () => import("./sante-au-travail-DqkT4as8.mjs");
+var $$splitComponentImporter = () => import("./sante-au-travail-CzA4H9wd.mjs");
 var TITLE = "Santé au travail à Metz | Diamantini Nutrition";
 var DESCRIPTION = "Ateliers, formations et programme santé au travail pour les entreprises de Metz et du Grand Est, par Valentin Diamantini, diététicien nutritionniste.";
 var URL$1 = "https://diamantini-nutrition.fr/sante-au-travail/";

@@ -402,9 +402,8 @@ function injectGrokPwaHead(html, ctx = {}) {
 		if (!(next.includes("property=\"x:creator\" content=") || next.includes("property='x:creator' content="))) missing.push(creatorTags[0]);
 		if (!next.includes("property=\"x:creator:id\"")) missing.push(creatorTags[1]);
 	}
-	if (missing.length > 0) next = insertBeforeHeadClose(next, missing.join(""));
-	if (/rel=["']canonical["']/i.test(next)) next = applyUniqueOg(next);
-	return next;
+	if (missing.length === 0) return next;
+	return insertBeforeHeadClose(next, missing.join(""));
 }
 function findHeadClose(buf) {
 	return buf.toString("latin1").search(/<\/head>/i);

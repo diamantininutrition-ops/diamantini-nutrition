@@ -3,16 +3,6 @@ import { Cog, Heart, Minus, Plus, Star } from "lucide-react";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 
-function NutriCorp({ className = "" }: { className?: string }) {
-  return (
-    <span className={className}>
-      <span className="text-[#2f9e44]">Nutri</span>
-      <span className="text-ink">’</span>
-      <span className="text-[#e23d32]">Corp</span>
-    </span>
-  );
-}
-
 const results = [
   {
     icon: Cog,
@@ -91,7 +81,7 @@ export function SanteAuTravailPage() {
             <div>
               <p className="font-serif text-2xl italic">Santé au travail</p>
               <h1 className="mt-3 max-w-3xl text-4xl leading-[1.05] font-medium text-balance sm:text-5xl">
-                Améliorez la productivité et la santé au travail avec <NutriCorp />
+                Interventions en santé au travail, Grand Est, depuis 2021
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
                 La solution bien-être sur mesure pour améliorer la santé de vos employés et booster la
@@ -137,13 +127,12 @@ export function SanteAuTravailPage() {
         <section className="bg-[#c9a24a] px-5 py-16 sm:px-6 lg:py-20">
           <div className="mx-auto max-w-4xl rounded-3xl bg-paper px-6 py-10 text-center sm:px-12">
             <h2 className="text-2xl font-medium text-balance sm:text-3xl">
-              <NutriCorp />
-              <span>: votre partenaire bien-être en entreprise !</span>
+              Santé au travail : votre partenaire bien-être en entreprise !
             </h2>
             <p className="mx-auto mt-6 max-w-2xl leading-8 text-muted">
-              Depuis plusieurs années, Nutricorp accompagne des entreprises comme la vôtre dans l’amélioration
-              de la santé au travail et du bien-être de leurs employés. Avec une approche sur mesure, nous avons
-              déjà transformé le bien-être de nombreuses entreprises.
+              Depuis 2021, les interventions en santé au travail, dans le Grand Est, accompagnent des entreprises
+              comme la vôtre dans l’amélioration de la santé au travail et du bien-être de leurs employés. Avec
+              une approche sur mesure, nous avons déjà transformé le bien-être de nombreuses entreprises.
             </p>
             <p className="mt-8 text-2xl font-medium">Ils nous font confiance !</p>
             <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-lg font-semibold">
@@ -161,9 +150,7 @@ export function SanteAuTravailPage() {
             </h2>
             <div className="mt-8 bg-paper px-6 py-10 text-center text-ink sm:px-10">
               <p className="text-xl font-medium">Le Programme de santé au travail</p>
-              <p className="mt-2 text-5xl font-medium sm:text-6xl">
-                <NutriCorp />
-              </p>
+              <p className="mt-2 text-5xl font-medium sm:text-6xl">Interventions en santé au travail</p>
               <p className="mt-4 text-lg italic">
                 <span className="text-[#e23d32]">Offert</span>
                 <span className="text-[#d0891e]"> : Documentations + Signalétiques*</span>
@@ -232,7 +219,7 @@ export function SanteAuTravailPage() {
         <section className="overflow-hidden">
           <div className="bg-[#c9a24a] px-5 pt-16 pb-10 text-center">
             <p className="mx-auto inline-flex rounded-full bg-paper px-8 py-3 text-4xl font-medium sm:text-5xl">
-              <NutriCorp />
+              Santé au travail
             </p>
           </div>
           <svg viewBox="0 0 1440 70" preserveAspectRatio="none" className="block h-12 w-full bg-paper text-[#e7d7a2]" aria-hidden>
@@ -254,7 +241,7 @@ export function SanteAuTravailPage() {
                 <p className="mt-4 text-3xl">Personnalisé</p>
               </div>
               <p className="leading-8 text-muted">
-                <NutriCorp /> est un programme engagé qui se distingue des autres méthodes grâce à son{" "}
+                Ce programme de santé au travail est un programme engagé qui se distingue des autres méthodes grâce à son{" "}
                 <strong className="text-ink">accompagnement personnalisé</strong> sur-mesure. Il s’intègre à la
                 culture de votre entreprise et propose ce qu’il y a de mieux et de plus adapté en matière de
                 santé au travail.
@@ -262,7 +249,7 @@ export function SanteAuTravailPage() {
             </article>
             <article className="grid items-center gap-8 lg:grid-cols-[1fr_14rem]">
               <p className="order-2 leading-8 text-muted lg:order-1">
-                <NutriCorp /> est fondé sur une <strong className="text-ink">approche scientifique solide et validée</strong>,
+                Ce programme de santé au travail est fondé sur une <strong className="text-ink">approche scientifique solide et validée</strong>,
                 assurant la fiabilité et l’efficacité de chaque intervention. Nos solutions reposent sur les
                 dernières avancées en nutrition et santé, garanties par une expertise éprouvée. Ainsi, nous
                 proposons des actions rigoureuses et de haute qualité, adaptées aux besoins réels de votre
@@ -302,7 +289,7 @@ export function SanteAuTravailPage() {
         <section className="relative overflow-hidden bg-[#f3e34b]">
           <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 py-10 sm:px-6 lg:flex-row lg:items-center">
             <p className="text-lg font-medium sm:text-xl">
-              Vous souhaitez en savoir plus sur le programme Nutri’Corp ?
+              Vous souhaitez en savoir plus sur les interventions en santé au travail ?
               <br />
               Vous pouvez nous contacter dès maintenant !
             </p>
@@ -319,7 +306,7 @@ export function SanteAuTravailPage() {
           </svg>
           <div className="bg-paper px-5 pt-6 pb-16 text-center">
             <h2 className="text-4xl font-medium sm:text-6xl">
-              Découvrez <NutriCorp />
+              Découvrez les interventions en santé au travail
             </h2>
             <p className="mt-3 text-xl text-muted sm:text-2xl">Une perspective nouvelle pour la santé au travail</p>
           </div>
