@@ -1,0 +1,1 @@
+import{n as e}from"./legal-page-CgY1mget.js";var t=e;export{t as component};

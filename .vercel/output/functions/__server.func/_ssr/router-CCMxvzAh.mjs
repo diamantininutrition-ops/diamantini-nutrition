@@ -3,7 +3,7 @@ import { J as require_react, K as notFound, U as redirect, _ as createFileRoute,
 import { a as Minus, i as Plus, n as TriangleAlert } from "../_libs/lucide-react.mjs";
 import { a as faqs, i as SiteHeader, n as STRONGDIET, r as SiteFooter, t as RDV } from "./site-header-BOz3f84E.mjs";
 import { a as union, i as string, n as number, r as object, t as literal } from "../_libs/zod.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-D_iWf2aj.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-CCMxvzAh.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -1128,7 +1128,7 @@ function ServicePage({ page }) {
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SiteFooter, {})
 	] });
 }
-var $$splitComponentImporter$5 = () => import("../_slug-hZ1RXz-a.mjs");
+var $$splitComponentImporter$5 = () => import("../_slug-YCiXRqqF.mjs");
 function poidsFaq(blocks) {
 	const mainEntity = [];
 	let inFaq = false;
@@ -1509,7 +1509,8 @@ var profile = {
 			name: TITLE,
 			description: DESCRIPTION,
 			inLanguage: "fr-FR",
-			dateModified: "2026-12-28",
+			dateCreated: "2026-12-28T15:00:00+01:00",
+			dateModified: "2026-12-28T15:00:00+01:00",
 			isPartOf: { "@id": "https://diamantini-nutrition.fr/#website" },
 			about: { "@id": "https://diamantini-nutrition.fr/#valentin" },
 			mainEntity: { "@id": "https://diamantini-nutrition.fr/#valentin" },
