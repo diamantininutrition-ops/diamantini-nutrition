@@ -1,6 +1,6 @@
 import { q as require_jsx_runtime } from "./_libs/@tanstack/react-router+[...].mjs";
-import { n as Route$7, r as ServicePage } from "./_ssr/router-CCMxvzAh.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/_slug-YCiXRqqF.js
+import { n as Route$7, r as ServicePage } from "./_ssr/router-KtAnbeOh.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/_slug-C4WWztux.js
 var import_jsx_runtime = require_jsx_runtime();
 var SplitComponent = function ServiceRoute() {
 	const page = Route$7.useLoaderData();
