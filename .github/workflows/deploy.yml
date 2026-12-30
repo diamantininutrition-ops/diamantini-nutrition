@@ -26,6 +26,23 @@ jobs:
         env:
           VITE_PUBLIC_HOSTNAME: diamantini-nutrition.fr
           VITE_GROK_EXTENSIONS: "0"
+      - name: Strip leftover Grok head tags
+        run: |
+          python3 - << 'PY'
+          import re
+          from pathlib import Path
+          roots = [Path("dist"), Path(".vercel/output/static")]
+          link = re.compile(r"""<link\b[^>]*href=["']/__grok/[^"']*["'][^>]*>""", re.I)
+          meta = re.compile(r"""<meta\b[^>]*name=["']apple-mobile-web-app-[^"']*["'][^>]*>""", re.I)
+          for root in roots:
+              if not root.is_dir():
+                  continue
+              for path in root.rglob("*.html"):
+                  text = path.read_text(encoding="utf-8")
+                  cleaned = meta.sub("", link.sub("", text))
+                  if cleaned != text:
+                      path.write_text(cleaned, encoding="utf-8")
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

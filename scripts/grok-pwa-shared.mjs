@@ -186,8 +186,6 @@ export function grokPwaHeadTags(appName = DEFAULT_APP_NAME) {
   return [
     // Standalone display comes from the manifest ("display": "standalone");
     // the legacy *-web-app-capable metas it replaces are deliberately absent.
-    ["manifest", '<link rel="manifest" href="/__grok/manifest.webmanifest">'],
-    ["apple-touch-icon", '<link rel="apple-touch-icon" href="/__grok/icon-180.png">'],
     [
       "apple-mobile-web-app-title",
       `<meta name="apple-mobile-web-app-title" content="${escapeHtml(appName)}">`,
@@ -446,10 +444,14 @@ export function injectGrokPwaHead(html, ctx = {}) {
     documentTitle,
   );
   let next = stripShareMetaTags(html);
-  if (!readGrokExtensionsEnabled()) next = stripGrokExtensionsScript(next);
+  if (!readGrokExtensionsEnabled()) {
+    next = stripGrokExtensionsScript(next);
+    next = next.replace(/<link\b[^>]*href=["']\/__grok\/[^"']*["'][^>]*>/gi, "");
+  }
 
   const missing = grokPwaHeadTags(appName)
     .filter(([key]) => {
+      if (!readGrokExtensionsEnabled() && (key === "manifest" || key === "apple-touch-icon")) return false;
       if (key === "manifest") return !next.includes('href="/__grok/manifest.webmanifest"');
       if (key === "apple-touch-icon") return !next.includes('href="/__grok/icon-180.png"');
       return !next.includes(`name="${key}"`);
@@ -482,8 +484,11 @@ export function injectGrokPwaHead(html, ctx = {}) {
     if (!next.includes('property="x:creator:id"')) missing.push(creatorTags[1]);
   }
 
-  if (missing.length === 0) return next;
-  return insertBeforeHeadClose(next, missing.join(""));
+  if (missing.length > 0) next = insertBeforeHeadClose(next, missing.join(""));
+  if (!readGrokExtensionsEnabled()) {
+    next = next.replace(/<link\b[^>]*href=["']\/__grok\/[^"']*["'][^>]*>/gi, "");
+  }
+  return next;
 }
 
 function findHeadClose(buf) {

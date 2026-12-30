@@ -379,8 +379,12 @@ function injectGrokPwaHead(html, ctx = {}) {
 	const documentTitle = titleFromDocument(html);
 	const appName = resolveOgTitle(site, ctx.appName ?? "Grok App", host, documentTitle);
 	let next = stripShareMetaTags(html);
-	if (!readGrokExtensionsEnabled()) next = stripGrokExtensionsScript(next);
+	if (!readGrokExtensionsEnabled()) {
+		next = stripGrokExtensionsScript(next);
+		next = next.replace(/<link\b[^>]*href=["']\/__grok\/[^"']*["'][^>]*>/gi, "");
+	}
 	const missing = grokPwaHeadTags(appName).filter(([key]) => {
+		if (!readGrokExtensionsEnabled() && (key === "manifest" || key === "apple-touch-icon")) return false;
 		if (key === "manifest") return !next.includes("href=\"/__grok/manifest.webmanifest\"");
 		if (key === "apple-touch-icon") return !next.includes("href=\"/__grok/icon-180.png\"");
 		return !next.includes(`name="${key}"`);
@@ -401,8 +405,7 @@ function injectGrokPwaHead(html, ctx = {}) {
 		if (!next.includes("property=\"x:creator:id\"")) missing.push(creatorTags[1]);
 	}
 	if (missing.length > 0) next = insertBeforeHeadClose(next, missing.join(""));
-	next = next.replace(/<link\b[^>]*href=["']\/__grok\/manifest\.webmanifest["'][^>]*>/gi, "");
-	next = next.replace(/<link\b[^>]*href=["']\/__grok\/icon-180\.png["'][^>]*>/gi, "");
+	if (!readGrokExtensionsEnabled()) next = next.replace(/<link\b[^>]*href=["']\/__grok\/[^"']*["'][^>]*>/gi, "");
 	return next;
 }
 function findHeadClose(buf) {
